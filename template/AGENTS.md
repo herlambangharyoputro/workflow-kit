@@ -37,6 +37,8 @@ mengirim ulang seluruh konteks sesi, jadi sesi pendek lebih murah dan lebih teli
 - **Model dan effort dipilih sebelum pesan pertama** dan tidak diganti di tengah sesi (ganti model = cache konteks hilang dan
   seluruh konteks diproses ulang dengan harga penuh). Butuh model lain → sesi baru.
 - Prompt dari Lead ditempel **apa adanya**, termasuk baris "Baca docs/<PERAN>.md".
+- **Hanya Lead yang menulis prompt.** Developer dan QA tidak menulis prompt untuk siapa pun — tidak untuk dirinya, sesi baru,
+  peran lain, maupun Lead. Keluaran mereka: laporan di file + satu baris pemicu ke pemilik proyek ("H<nnn> selesai dev").
 
 ## Hemat token
 - Baca bagian yang perlu (`grep -n`, rentang baris, § yang dirujuk), bukan seluruh file; jangan membaca ulang file yang sudah dibaca di sesi ini.
@@ -59,7 +61,10 @@ Cara serah terima (di titik aman — jangan di tengah suntingan):
 2. Tulis catatan serah terima: Lead → bagian **Serah terima sesi Lead** di `docs/INDEX.md` (≤ 10 baris, ditimpa);
    Developer/QA (pekerjaan belum selesai) → bagian putaran di laporan dengan `status: sebagian` + "Lanjutan untuk sesi
    berikutnya" (≤ 8 baris: apa yang selesai, yang belum, langkah pertama). Rujuk file/commit, jangan salin isinya.
-3. Beri pemilik proyek **prompt pembuka sesi baru** yang siap tempel (peran, file yang dibaca, langkah pertama) — hanya penunjuk ke file.
+3. Beri tahu pemilik proyek:
+   - Lead → **prompt pembuka sesi Lead baru** yang siap tempel (file yang dibaca, langkah pertama) — hanya penunjuk ke file.
+   - Developer/QA → cukup satu baris "H<nnn> sebagian dev/QA — sesi sudah panjang", **tanpa prompt**. Pemilik proyek membuka
+     sesi baru dan menempel ulang prompt Lead untuk H<nnn>; sesi baru melanjutkan dari "Lanjutan untuk sesi berikutnya".
 
 ## Aturan yang selalu berlaku
 - Bahasa Indonesia untuk dokumen dan commit; commit untuk item kerja diawali `H<nnn>:`.

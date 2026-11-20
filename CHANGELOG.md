@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.5.2] — 2026-11-20
+### Diubah
+- **Hanya Lead yang menulis prompt** (`AGENTS.md` "Batas sesi", `LEAD.md` §6). Developer dan QA tidak menulis prompt untuk
+  siapa pun (dirinya, sesi baru, peran lain, Lead); keluaran mereka = laporan + satu baris pemicu ke pemilik proyek.
+- Serah terima sesi panjang Developer/QA (`AGENTS.md`, `DEVELOPER.md` §4, `QA.md` §4): tanpa prompt pembuka — cukup
+  "H<nnn> sebagian dev/QA — sesi sudah panjang". Pemilik proyek menempel ulang prompt Lead untuk H<nnn> di sesi baru;
+  `DEVELOPER.md` §1.4 / `QA.md` §1.3: laporan `status: sebagian` → lanjutkan dari "Lanjutan untuk sesi berikutnya".
+- Pemicu Lead baru (`LEAD.md` §1): "H<nnn> sebagian dev/QA" dan "H<nnn> terhenti dev" (`status: terhenti-butuh-keputusan`).
+- Template laporan QA: field `status: selesai | sebagian` dan bagian "Lanjutan untuk sesi berikutnya".
+### Diperbaiki
+- `QA.md`: kalimat sesi panjang yang terselip di paragraf `risiko: tinggi` (§2) dipindah ke §4.
+### Pelajaran
+- Kit 0.4.0–0.5.1 sendiri menyuruh Developer/QA memberi "prompt pembuka sesi baru"; di beberapa proyek sesi Developer/QA lalu
+  menulis prompt untuk dirinya, sesi lain, bahkan untuk Lead. Prompt Lead sudah berupa penunjuk file, jadi bisa ditempel ulang.
+
 ## [0.5.1] — 2026-11-12
 ### Diperbaiki
 - `install.ps1` `-Upgrade`/`-Adopsi`: nomor decision dihitung dari `Measure-Object` (bertipe double) sehingga format `{0:D2}`

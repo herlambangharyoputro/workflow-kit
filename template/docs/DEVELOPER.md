@@ -11,6 +11,8 @@ lalu menulis laporan untuk Lead. Perintah, lingkungan, database yang didukung, d
    (bila pemilik proyek menyatakan accept di prompt, lanjutkan dan catat di laporan — Lead yang mengubah file decision).
 3. Kerjakan di branch `branch:` dari frontmatter handoff: buat dari `main` bila belum ada, dan selalu jalankan
    `git merge origin/main` di awal sesi. **Jangan** mengubah frontmatter handoff/decision atau `INDEX.md` (`docs/README.md` §5).
+4. Laporan `docs/dev-reports/H<nnn>_report.md` sudah ada dengan `status: sebagian`? Ini sesi lanjutan: mulai dari
+   "Lanjutan untuk sesi berikutnya" di putaran terakhir, lalu perbarui putaran itu (bukan putaran baru).
 
 ## 2. Selama bekerja
 - **Berhenti ⏸ dan tanya** bila handoff tidak menjawab sesuatu yang menyentuh skema DB, izin/peran, alur status,
@@ -39,8 +41,10 @@ lalu menulis laporan untuk Lead. Perintah, lingkungan, database yang didukung, d
    branch item tidak boleh mengikuti `origin/main`).
 
 ## 4. Laporan
-Sesi sudah panjang (`AGENTS.md`)? Tutup putaran dengan `status: sebagian` dan bagian "Lanjutan untuk sesi berikutnya", lalu beri
-pemilik proyek prompt pembuka sesi Developer baru.
+Sesi sudah panjang (`AGENTS.md`)? Tutup putaran dengan `status: sebagian` dan bagian "Lanjutan untuk sesi berikutnya", commit,
+push, lalu cukup beri tahu pemilik proyek: "H<nnn> sebagian dev — sesi sudah panjang". Tertahan keputusan yang tidak bisa dijawab
+di sesi ini? `status: terhenti-butuh-keputusan`, isi "Pertanyaan untuk Lead", lalu "H<nnn> terhenti dev — butuh keputusan".
+**Jangan menulis prompt** untuk siapa pun (dirinya, sesi baru, QA, Lead) — prompt hanya dibuat Lead (`AGENTS.md` "Batas sesi").
 
 Tulis `docs/dev-reports/H<nnn>_report.md` dari `docs/_templates/dev-report.md`. Ringkas: detail teknis panjang
 (daftar file, alasan implementasi) masuk ke **deskripsi PR**, bukan laporan. Putaran perbaikan dari QA

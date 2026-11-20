@@ -17,6 +17,8 @@ Sesi yang mengubah alur kerja itu sendiri adalah **Arsitek** (`docs/ARSITEK.md`)
 | "brainstorm …" | diskusi → bila disepakati, tulis dev handoff (§2) + prompt developer (§6) |
 | "H027 selesai dev" | review laporan dev (§3) → tulis QA handoff → prompt QA |
 | "H027 selesai QA" | review laporan QA (§4) → prompt perbaikan **atau** tutup handoff (§5) |
+| "H027 sebagian dev/QA" | tidak perlu prompt baru: pemilik proyek menempel ulang prompt terakhir untuk H027 di sesi baru. Prompt hilang atau fokus perlu diubah → tulis ulang prompt (§6) |
+| "H027 terhenti dev" | baca "Pertanyaan untuk Lead" → jawab / decision `proposed` (§3) → prompt lanjutan |
 | "status" | ringkas INDEX: sekarang, tertahan, perlu keputusan |
 | "mitra menjawab A-0nn" | perbarui ASUMSI.md, decision terkait, dan buat handoff perubahan bila perlu (§7) |
 | sesi sudah panjang / ±2–3 handoff ditutup (`AGENTS.md`) | tulis **Serah terima sesi Lead** di `INDEX.md`, commit, beri prompt pembuka sesi Lead baru |
@@ -104,7 +106,8 @@ persetujuannya). Lalu di `main`, satu commit penutupan:
 7. Push ke `main`, sebutkan handoff berikutnya. Branch item boleh dihapus.
 
 ## 6. Format prompt
-Prompt hanya berisi penunjuk ke file — isi tetap di handoff, sehingga prompt tidak bisa basi. Setiap prompt Developer/QA untuk
+**Hanya Lead yang menulis prompt**; prompt buatan sesi Developer/QA tidak dipakai (`AGENTS.md` "Batas sesi").
+Prompt hanya berisi penunjuk ke file — isi tetap di handoff, sehingga prompt tidak bisa basi dan bisa ditempel ulang untuk sesi lanjutan. Setiap prompt Developer/QA untuk
 **sesi baru** (satu handoff = satu sesi, `AGENTS.md`); ingatkan pemilik proyek memilih model/effort sebelum menempelnya.
 Prompt putaran perbaikan boleh ditempel di sesi developer yang sama bila sesi itu masih pendek.
 

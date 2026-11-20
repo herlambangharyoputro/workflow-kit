@@ -13,6 +13,8 @@ melengkapi lingkup yang menjadi tugas developer hanya bila QA handoff memintanya
    Menjalankan beberapa sesi sekaligus: ikuti `docs/PROJECT.md` §4 (worktree, DB, dan port per item).
 2. Siapkan aplikasi sesuai `docs/PROJECT.md` §4 (multi-aplikasi: `docs/apps/<app>/APP.md`) (suite test + menjalankan aplikasi dengan **database QA terpisah** —
    jangan pernah database kerja). Akun uji per peran: `docs/PROJECT.md` §5.
+3. Laporan `docs/qa-reports/H<nnn>_report.md` sudah ada dengan `status: sebagian`? Ini sesi lanjutan: mulai dari
+   "Lanjutan untuk sesi berikutnya" di putaran terakhir, lalu perbarui putaran itu (bukan putaran baru).
 
 ## 2. Yang diuji
 Jenis aplikasi menentukan cara uji: lihat **Jenis & cara QA** di `docs/PROJECT.md` §2 (multi-aplikasi: `apps/<app>/APP.md` §2).
@@ -44,7 +46,7 @@ Satu handoff bisa menyentuh lebih dari satu jenis — uji semuanya.
 5. **Otorisasi**: endpoint terlindungi menolak tanpa kredensial/izin; data pengguna lain tidak bisa dibaca.
 
 **`risiko: tinggi`** (dana, kunci, data produksi, deploy): verifikasi bukti simulasi/dry-run dan rencana canary di handoff;
-QA tidak menjalankan langkah nyata. Sesi sudah panjang (`AGENTS.md`)? Tutup putaran dengan catatan lanjutan dan prompt sesi baru.
+QA tidak menjalankan langkah nyata.
 
 ## 3. Bug
 Tulis di laporan dengan severity:
@@ -67,3 +69,6 @@ Bug yang terlihat di luar lingkup handoff tetap dicatat (bagian "Di luar lingkup
   jalankan `scripts/workflow/check-docs H<nnn>`; commit dengan awalan `H<nnn>:`, push, lalu beri tahu pemilik proyek secara ringkas: "H<nnn> selesai QA".
 - Setelah itu **sesi ini selesai**: QA handoff berikutnya dikerjakan di sesi baru (`AGENTS.md` "Batas sesi") supaya pengujian tetap
   independen dari handoff sebelumnya. Putaran ulang untuk H<nnn> boleh di sesi yang sama selama sesi masih pendek.
+- Sesi sudah panjang (`AGENTS.md`) sebelum pengujian selesai? Isi `status: sebagian` dan "Lanjutan untuk sesi berikutnya", commit,
+  push, lalu cukup beri tahu pemilik proyek: "H<nnn> sebagian QA — sesi sudah panjang".
+- **Jangan menulis prompt** untuk siapa pun (dirinya, sesi baru, Developer, Lead) — prompt hanya dibuat Lead (`AGENTS.md` "Batas sesi").

@@ -3,6 +3,7 @@ handoff: H000
 peran: qa
 model: <model yang benar-benar mengerjakan, mis. claude-sonnet / deepseek-…>
 putaran: 1
+status: selesai           # selesai | sebagian
 verdict: GAGAL            # LULUS | GAGAL
 branch: <branch>
 commit_diuji: <hash>
@@ -52,5 +53,8 @@ tests: "<n> lulus / <n> gagal (<database>)"
 ### Bukti yang disimpan
 <!-- Bila LULUS: daftar file di publications/_bukti/H000/. -->
 -
+
+### Lanjutan untuk sesi berikutnya
+<!-- Hanya bila status: sebagian — apa yang sudah diuji, yang belum, langkah pertama sesi baru. -->
 
 <!-- Putaran ulang: tambahkan "## Putaran 2 — …" dengan judul bagian yang sama. -->
