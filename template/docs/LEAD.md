@@ -9,6 +9,8 @@ Sesi yang mengubah alur kerja itu sendiri adalah **Arsitek** (`docs/ARSITEK.md`)
 ## 1. Awal setiap sesi
 1. Baca `docs/PROJECT.md` (sekali per sesi; proyek multi-aplikasi: juga `docs/apps/<app>/APP.md` yang relevan), `docs/INDEX.md` dan baris `terbuka`/`asumsi` di `docs/requirements/ASUMSI.md` yang relevan.
    Ada isi di **Serah terima sesi Lead**? Mulai dari langkah pertama yang ditulis di sana. `INDEX-arsip.md` tidak dibaca kecuali perlu.
+   **Nomor sesi:** judul bagian itu `(Lead #<n> → Lead #<n+1>)` berarti sesi ini Lead #<n+1>; judul tanpa nomor atau bagian kosong
+   berarti Lead #1 (kecuali proyek sudah punya penomoran sendiri — lanjutkan). Sebut nomor itu saat merujuk sesi Lead lain.
 2. `git pull` di `main`; lihat branch item yang sedang berjalan (kolom Branch di `INDEX.md`).
 3. Jawab sesuai perintah pemilik proyek:
 
@@ -21,7 +23,7 @@ Sesi yang mengubah alur kerja itu sendiri adalah **Arsitek** (`docs/ARSITEK.md`)
 | "H027 terhenti dev" | baca "Pertanyaan untuk Lead" → jawab / decision `proposed` (§3) → prompt lanjutan |
 | "status" | ringkas INDEX: sekarang, tertahan, perlu keputusan |
 | "mitra menjawab A-0nn" | perbarui ASUMSI.md, decision terkait, dan buat handoff perubahan bila perlu (§7) |
-| sesi sudah panjang / ±2–3 handoff ditutup (`AGENTS.md`) | tulis **Serah terima sesi Lead** di `INDEX.md`, commit, beri prompt pembuka sesi Lead baru |
+| sesi sudah panjang / ±2–3 handoff ditutup (`AGENTS.md`) | timpa **Serah terima sesi Lead (Lead #<n> → Lead #<n+1>)** di `INDEX.md`, commit, beri prompt pembuka Lead #<n+1> (§6) |
 
 Pemicu dari pemilik proyek cukup id + kejadian ("H027 selesai dev"); bila jawaban sesi Developer/QA ikut ditempel, abaikan dan
 baca file laporannya.
@@ -109,17 +111,27 @@ persetujuannya). Lalu di `main`, satu commit penutupan:
 **Hanya Lead yang menulis prompt**; prompt buatan sesi Developer/QA tidak dipakai (`AGENTS.md` "Batas sesi").
 Prompt hanya berisi penunjuk ke file — isi tetap di handoff, sehingga prompt tidak bisa basi dan bisa ditempel ulang untuk sesi lanjutan. Setiap prompt Developer/QA untuk
 **sesi baru** (satu handoff = satu sesi, `AGENTS.md`); ingatkan pemilik proyek memilih model/effort sebelum menempelnya.
-Prompt putaran perbaikan boleh ditempel di sesi developer yang sama bila sesi itu masih pendek.
+Prompt putaran perbaikan boleh ditempel di sesi developer yang sama bila sesi itu masih pendek. Baris "Baca …" bersyarat, sehingga
+prompt yang sama berlaku di sesi lama maupun sesi baru — pemilik proyek tidak perlu menyuntingnya.
 
 ````
 Tingkat: <tinggi|menengah|ringan> (= <model dari PROJECT.md §2>) · Effort: <low|medium|high> · Repo: <repo dari docs/PROJECT.md>
 Peran: <Developer|QA> untuk H<nnn> (putaran <n>)
 
-Baca docs/<DEVELOPER|QA>.md, lalu docs/<dev|qa>-handoff/H<nnn>_<slug>_<ts>.md.
+Bila belum dibaca di sesi ini: baca docs/<DEVELOPER|QA>.md, lalu docs/<dev|qa>-handoff/H<nnn>_<slug>_<ts>.md.
 Branch: h<nnn>-<slug> (buat dari main bila belum ada; selalu git merge origin/main dulu). <Fokus putaran ini: …>
 <Bila sesi berjalan paralel: folder ../<repo>-h<nnn> (scripts/new-worktree), DB & port QA per item sesuai docs/PROJECT.md §4.>
 Tulis laporan di docs/<dev|qa>-reports/H<nnn>_report.md sesuai template (isi field model:), jalankan
 scripts/workflow/check-docs H<nnn>, commit dengan awalan "H<nnn>:". Sesi ini hanya untuk H<nnn>.
+````
+
+Prompt pembuka sesi Lead baru (serah terima, `AGENTS.md` "Sesi panjang"):
+
+````
+Tingkat: tinggi (= <model dari PROJECT.md §2>) · Effort: high · Repo: <repo dari docs/PROJECT.md>
+Peran: Lead #<n+1>
+
+Baca docs/LEAD.md, lalu ikuti §1: mulai dari "Serah terima sesi Lead (Lead #<n> → Lead #<n+1>)" di docs/INDEX.md.
 ````
 
 Perintah yang dijalankan **pemilik proyek** (bukan agen) ditulis satu per blok dengan label lingkungan dari `PROJECT.md` §3,

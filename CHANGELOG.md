@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.5.3] — 2026-12-15
+### Diubah
+- **Baris "Baca" bersyarat di prompt Developer/QA** (`LEAD.md` §6, `AGENTS.md` "Batas sesi"): "Bila belum dibaca di sesi ini: baca
+  docs/<PERAN>.md, lalu <handoff>". Agen menilai sendiri: sesi baru membaca, putaran perbaikan di sesi yang sama tidak membaca ulang.
+  Prompt tetap satu teks yang ditempel apa adanya di sesi lama maupun baru.
+- **Nomor sesi Lead** (`LEAD.md` §1, §6; `AGENTS.md` "Sesi panjang"; `INDEX.md`): judul serah terima
+  `## Serah terima sesi Lead (Lead #<n> → Lead #<n+1>)` ditimpa setiap pergantian sesi; sesi baru membaca nomornya dari judul itu.
+  Judul tanpa nomor = Lead #1 (proyek yang sudah menomori sesi Lead melanjutkan nomornya). Format prompt pembuka sesi Lead baru
+  ditambahkan di `LEAD.md` §6.
+### Upgrade
+- `INDEX.md` milik proyek tidak ditimpa installer; judul bernomor ditulis Lead pada serah terima berikutnya.
+### Pelajaran
+- Prompt putaran ke-2 dst. selalu memuat "Baca docs/DEVELOPER.md" padahal biasanya ditempel di sesi Developer yang sama; baris itu
+  tetap perlu untuk sesi baru ("sebagian dev", sesi panjang, ganti model), jadi dibuat bersyarat, bukan dihapus.
+- Solbot menomori sesi Lead (berguna untuk merujuk keputusan), tetapi ringkasan tiap sesi ditumpuk di satu baris status hingga
+  mencakup belasan sesi dan dibaca ulang setiap sesi. Di kit, nomor hanya ada di judul yang ditimpa; riwayatnya di `git log`.
+
 ## [0.5.2] — 2026-11-20
 ### Diubah
 - **Hanya Lead yang menulis prompt** (`AGENTS.md` "Batas sesi", `LEAD.md` §6). Developer dan QA tidak menulis prompt untuk

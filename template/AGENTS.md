@@ -36,7 +36,8 @@ mengirim ulang seluruh konteks sesi, jadi sesi pendek lebih murah dan lebih teli
 - **Lead: beberapa handoff per sesi**, sesi baru setelah ±2–3 handoff ditutup.
 - **Model dan effort dipilih sebelum pesan pertama** dan tidak diganti di tengah sesi (ganti model = cache konteks hilang dan
   seluruh konteks diproses ulang dengan harga penuh). Butuh model lain → sesi baru.
-- Prompt dari Lead ditempel **apa adanya**, termasuk baris "Baca docs/<PERAN>.md".
+- Prompt dari Lead ditempel **apa adanya**, di sesi lama maupun sesi baru. Baris "Bila belum dibaca di sesi ini: baca docs/<PERAN>.md …"
+  dinilai oleh agen sendiri: sesi baru membacanya, sesi yang sama (putaran perbaikan) tidak membaca ulang.
 - **Hanya Lead yang menulis prompt.** Developer dan QA tidak menulis prompt untuk siapa pun — tidak untuk dirinya, sesi baru,
   peran lain, maupun Lead. Keluaran mereka: laporan di file + satu baris pemicu ke pemilik proyek ("H<nnn> selesai dev").
 
@@ -58,11 +59,12 @@ pemilik proyek dan menyerahkan pekerjaan ke sesi baru** bila salah satu tanda in
 
 Cara serah terima (di titik aman — jangan di tengah suntingan):
 1. Commit semua yang sudah jadi; tidak ada perubahan yang belum di-commit.
-2. Tulis catatan serah terima: Lead → bagian **Serah terima sesi Lead** di `docs/INDEX.md` (≤ 10 baris, ditimpa);
+2. Tulis catatan serah terima: Lead → bagian **Serah terima sesi Lead (Lead #<n> → Lead #<n+1>)** di `docs/INDEX.md` (≤ 10 baris,
+   ditimpa beserta nomor di judulnya; riwayat sesi Lead ada di `git log`, bukan ditumpuk di file);
    Developer/QA (pekerjaan belum selesai) → bagian putaran di laporan dengan `status: sebagian` + "Lanjutan untuk sesi
    berikutnya" (≤ 8 baris: apa yang selesai, yang belum, langkah pertama). Rujuk file/commit, jangan salin isinya.
 3. Beri tahu pemilik proyek:
-   - Lead → **prompt pembuka sesi Lead baru** yang siap tempel (file yang dibaca, langkah pertama) — hanya penunjuk ke file.
+   - Lead → **prompt pembuka Lead #<n+1>** yang siap tempel (`docs/LEAD.md` §6) — hanya penunjuk ke file.
    - Developer/QA → cukup satu baris "H<nnn> sebagian dev/QA — sesi sudah panjang", **tanpa prompt**. Pemilik proyek membuka
      sesi baru dan menempel ulang prompt Lead untuk H<nnn>; sesi baru melanjutkan dari "Lanjutan untuk sesi berikutnya".
 

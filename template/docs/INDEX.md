@@ -28,7 +28,8 @@
 |---|---|---|---|---|
 
 ## Serah terima sesi Lead
-<!-- Ditimpa setiap kali sesi Lead berpindah (AGENTS.md "Sesi panjang"), ≤ 10 baris: tanggal, yang sedang dikerjakan, langkah pertama sesi baru. -->
+<!-- Ditimpa setiap kali sesi Lead berpindah (AGENTS.md "Sesi panjang"), termasuk judulnya: "## Serah terima sesi Lead (Lead #<n> → Lead #<n+1>)".
+     ≤ 10 baris: tanggal, yang sedang dikerjakan, langkah pertama sesi baru. Judul tanpa nomor = sesi berikutnya Lead #1. -->
 —
 
 ## Perlu keputusan pemilik proyek
