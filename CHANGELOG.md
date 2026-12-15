@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.4] — 2026-12-15
+### Diperbaiki
+- `new-worktree.ps1`: robocopy menyalin junction/symlink sebagai tautan (`/SJ /SL`) dan mencoba ulang sekali (`/R:1 /W:1`).
+  Tanpa `/SJ`, robocopy mengikuti junction (mis. composer path-repo) dan bisa menyalin berulang tanpa akhir bila target memuat
+  symlink balik; bawaan robocopy juga mencoba ulang hingga sejuta kali. `new-worktree.sh` (`cp -a`) sudah mempertahankan symlink.
+### Pelajaran
+- Ditemukan di petaprestasi H004 (perbaikan lokal `0a0fe73`); upgrade 0.5.3 akan menimpanya kembali, jadi dibawa ke kit.
+
 ## [0.5.3] — 2026-12-15
 ### Diubah
 - **Baris "Baca" bersyarat di prompt Developer/QA** (`LEAD.md` §6, `AGENTS.md` "Batas sesi"): "Bila belum dibaca di sesi ini: baca

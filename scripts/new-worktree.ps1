@@ -44,7 +44,7 @@ if (Test-Path $daftar) {
     $p = $_.Trim(); $src = Join-Path $Root $p; $dst = Join-Path $Wt $p
     if ((Test-Path $src) -and -not (Test-Path $dst)) {
       if ((Get-Item $src).PSIsContainer) {
-        robocopy $src $dst /E /NFL /NDL /NJH /NJS /NP | Out-Null
+        robocopy $src $dst /E /SJ /SL /R:1 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null
         if ($LASTEXITCODE -ge 8) { throw "robocopy gagal menyalin $p" }
       } else {
         New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dst) | Out-Null
