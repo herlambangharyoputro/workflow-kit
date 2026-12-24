@@ -5,7 +5,7 @@ title: Rencana uji — <judul pekerjaan>
 status: ready             # ready | done
 created: YYYY-MM-DD HH:MM WIB
 author: Lead
-tingkat: <menengah|tinggi>   # sebaiknya model berbeda dari developer item ini
+tingkat: <menengah|tinggi>   # ikuti rubrik; model berbeda dari developer = anjuran (LEAD.md §2)
 effort: <medium|high>
 dev_handoff: H000
 app: <app|[app1, app2]|shared>   # [multi-app] aplikasi yang tersentuh (docs/apps/)

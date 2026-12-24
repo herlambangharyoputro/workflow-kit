@@ -36,6 +36,8 @@ mengirim ulang seluruh konteks sesi, jadi sesi pendek lebih murah dan lebih teli
 - **Lead: beberapa handoff per sesi**, sesi baru setelah ±2–3 handoff ditutup.
 - **Model dan effort dipilih sebelum pesan pertama** dan tidak diganti di tengah sesi (ganti model = cache konteks hilang dan
   seluruh konteks diproses ulang dengan harga penuh). Butuh model lain → sesi baru.
+- **Pilihan model dan effort ada di tangan pemilik proyek.** Tingkat/model dari Lead adalah rekomendasi: agen boleh mengingatkan
+  risikonya sekali, lalu mengikuti pilihan pemilik proyek (model QA: `docs/LEAD.md` §2).
 - Prompt dari Lead ditempel **apa adanya**, di sesi lama maupun sesi baru. Baris "Bila belum dibaca di sesi ini: baca docs/<PERAN>.md …"
   dinilai oleh agen sendiri: sesi baru membacanya, sesi yang sama (putaran perbaikan) tidak membaca ulang.
 - **Hanya Lead yang menulis prompt.** Developer dan QA tidak menulis prompt untuk siapa pun — tidak untuk dirinya, sesi baru,
