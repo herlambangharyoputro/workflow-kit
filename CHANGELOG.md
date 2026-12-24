@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.5.5] — 2026-12-24
+### Diubah
+- **Model QA: anjuran, bukan larangan** (`LEAD.md` §2, `_templates/qa-handoff.md`, README kit). Tingkat yang sesuai rubrik lebih
+  penting daripada model yang berbeda: QA biasa sebaiknya beda model (model sama boleh); QA bertingkat tinggi wajib tingkat tinggi,
+  beda model hanya bila ada yang setingkat. QA selalu di sesi baru; beda effort saja tidak dihitung sebagai beda model.
+- **Pilihan model dan effort ada di tangan pemilik proyek** (`AGENTS.md` "Batas sesi"): tingkat/model dari Lead adalah rekomendasi;
+  agen boleh mengingatkan risikonya sekali, lalu mengikuti.
+### Upgrade
+- Tidak ada bagian baru di `PROJECT.md`; cukup `--upgrade` / `-Upgrade`.
+### Pelajaran
+- Pemilik proyek melaporkan sesi Lead melarang QA memakai model yang sama dengan developer, padahal kit hanya menulis "sebaiknya".
+  Aturan itu juga bisa bertabrakan dengan rubrik: bila tingkat tinggi hanya dipetakan ke satu model, "harus beda model" menurunkan
+  tingkat QA justru di item paling berisiko.
+
 ## [0.5.4] — 2026-12-15
 ### Diperbaiki
 - `new-worktree.ps1`: robocopy menyalin junction/symlink sebagai tautan (`/SJ /SL`) dan mencoba ulang sekali (`/R:1 /W:1`).
