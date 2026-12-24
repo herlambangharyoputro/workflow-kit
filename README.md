@@ -28,7 +28,8 @@ Installer menyalin `check-docs` dan `new-worktree` ke `scripts/workflow/` di pro
 ## Netral terhadap model
 - `AGENTS.md` dibaca klien selain Claude Code (opencode, Codex, Cursor, …); `CLAUDE.md` hanya `@AGENTS.md`.
 - Rubrik `LEAD.md` memakai **tingkat** (tinggi/menengah/ringan); pemetaannya ke model nyata ditulis sekali di `PROJECT.md` §2.
-- Laporan dev/QA mencatat `model:` yang benar-benar mengerjakan; QA sebaiknya model berbeda dari developer.
+- Laporan dev/QA mencatat `model:` yang benar-benar mengerjakan. QA sebaiknya model berbeda dari developer, tetapi itu anjuran:
+  tingkat yang sesuai lebih penting, dan pilihan model ada di tangan pemilik proyek (`LEAD.md` §2).
 - Kepatuhan tidak bergantung pada model: `scripts/workflow/check-docs` menangkap pelanggaran yang paling sering.
 - **Sesi panjang**: Lead, Developer, dan QA wajib memberi tahu pemilik proyek dan serah terima ke sesi baru (`AGENTS.md`).
 - **Gerbang risiko** (`LEAD.md` §2a): item yang menyentuh dana nyata, kunci/rahasia, data produksi, atau deploy wajib decision,
