@@ -53,7 +53,15 @@ Tingkat, bukan merek: pemetaan ke model nyata (Claude, DeepSeek, …) ada di `PR
 | QA untuk otorisasi, migrasi data, rilis, evaluasi model/pipeline, atau `risiko: tinggi` | tinggi | high |
 | Lead (brainstorming, review, menulis publikasi) | tinggi | high |
 
-QA sebaiknya memakai **model yang berbeda** dari developer item yang sama (titik buta berbeda) — sebutkan di prompt QA.
+**Model QA** — anjuran, bukan larangan. Tingkat yang sesuai rubrik lebih penting daripada model yang berbeda:
+
+| Situasi | Model QA |
+|---|---|
+| QA biasa | sebaiknya berbeda dari developer item yang sama (titik buta berbeda); model sama boleh |
+| QA yang di rubrik bertingkat tinggi | tingkat tinggi wajib; model berbeda bila ada yang setingkat, jika tidak pakai model yang sama — jangan turunkan tingkat demi beda model |
+| Pemilik proyek sudah memilih model | ikuti; Lead cukup mengingatkan risikonya sekali, tidak menahan prompt QA |
+
+Apa pun modelnya, QA selalu di **sesi baru**, terpisah dari sesi developer. Beda effort saja tidak dihitung sebagai beda model.
 
 ## 2a. Gerbang risiko
 Item yang menyentuh **dana nyata, kunci/rahasia (wallet, API key produksi), data produksi, atau deploy ke produksi** diberi
