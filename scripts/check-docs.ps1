@@ -52,6 +52,30 @@ if ($ph) { W ("placeholder {{...}} tersisa: " + (($ph | ForEach-Object { $_.Path
 $idx = Join-Path $root 'docs/INDEX.md'
 if (Test-Path $idx) { $sz = (Get-Item $idx).Length; if ($sz -gt 12000) { W "docs/INDEX.md $sz byte (> 12000): pindahkan baris Selesai lama, finding resolved, decision superseded ke docs/INDEX-arsip.md (LEAD.md 5)" } }
 
+# Nama DB QA wajib memuat nama proyek: server database laptop dipakai bersama proyek lain.
+$profil = @(Get-ChildItem docs/PROJECT.md, docs/apps/*/APP.md -File -ErrorAction SilentlyContinue)
+if ($profil.Count -gt 0 -and -not ($profil | Select-String -Pattern 'qa_[a-z0-9_]+_h<nnn>' -CaseSensitive -List)) {
+  $tanpa = @($profil | Select-String -Pattern 'qa_h<nnn>([^./]|$)' -List)
+  if ($tanpa.Count -gt 0) {
+    W ("nama DB QA tanpa nama proyek (qa_h<nnn>) di: " + (($tanpa | ForEach-Object { $_.Path.Substring($root.Length + 1) }) -join ' ') + " - pakai qa_<proyek>_h<nnn> (PROJECT.md 4)")
+  }
+}
+
+# Folder salinan (worktree) milik item yang sudah ditutup.
+$common = (git rev-parse --path-format=absolute --git-common-dir).Trim()
+$utama = (Split-Path -Parent $common).Replace('/', '\')
+if (-not $Id) {
+  $leaf = Split-Path -Leaf $utama
+  foreach ($w in Get-ChildItem (Split-Path -Parent $utama) -Directory -Filter "$leaf-h*" -ErrorAction SilentlyContinue) {
+    if ($w.Name -notmatch '-h(\d{3})$') { continue }
+    $n = 'H' + $Matches[1]
+    $h = Get-ChildItem docs/dev-handoff -Filter "${n}_*.md" -File -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($h -and ((Fm 'status' ([System.IO.File]::ReadAllLines($h.FullName))) -split '\s+')[0] -eq 'closed') {
+      W "folder $($w.Name) masih ada padahal $n sudah closed: scripts/workflow/close-worktree $n (LEAD.md 5)"
+    }
+  }
+}
+
 # --- 2. Item ------------------------------------------------------------------------------------------------------
 if ($Id) {
   $Id = $Id.ToUpper()
@@ -69,6 +93,9 @@ if ($Id) {
     $br = Fm 'branch' ([System.IO.File]::ReadAllLines($handoff.FullName))
     $cur = (git branch --show-current).Trim()
     if ($br -and -not $br.StartsWith('<') -and $br -ne $cur) { G "branch sekarang '$cur', handoff menetapkan '$br'" }
+  }
+  if ($Ref -eq 'HEAD' -and -not $env:CLAUDE_CODE_REMOTE -and (git rev-parse --path-format=absolute --git-dir).Trim() -eq $common) {
+    W "item $Id dikerjakan di folder utama; di laptop pakai folder salinan $(Split-Path -Leaf $utama)-h$($Id.Substring(1)) (docs/README.md 5)"
   }
   $names = @(git diff --name-only $base $Ref)
   if ($Ref -eq 'HEAD') { $names += @(git status --porcelain | ForEach-Object { ($_.Substring(3) -split ' -> ')[-1] }) }

@@ -80,6 +80,7 @@ catch { $wib = [System.TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTime]::
 $Tanggal = $wib.ToString('yyyy-MM-dd HH:mm') + ' WIB'
 $Ts = $wib.ToString('yyyyMMdd-HHmm')
 $Utf8 = New-Object System.Text.UTF8Encoding $false
+$NamaDb = [regex]::Replace((($Repo -split '/')[-1] -replace '\.git$', '').ToLower(), '[^a-z0-9]+', '_')
 $BarisApp = ($Apps | ForEach-Object { "| $_ | <!-- folder kode --> | ``apps/$_/APP.md`` | <!-- aktif / direncanakan --> |" }) -join "`n"
 
 # Proses penanda <!-- [tag] --> / # [tag] dan placeholder pada isi satu berkas .md (hasil LF).
@@ -99,7 +100,7 @@ function Olah([string]$Teks) {
   $Teks = $hasil -join "`n"
   $Teks = $Teks.Replace('| {{BARIS_APP}} |', $BarisApp)
   $Teks = $Teks.Replace('{{NAMA_PROYEK}}', $Nama).Replace('{{REPO}}', $Repo).Replace('{{PEMILIK}}', $Pemilik)
-  $Teks = $Teks.Replace('{{VERSI_KIT}}', $Versi).Replace('{{TANGGAL}}', $Tanggal)
+  $Teks = $Teks.Replace('{{VERSI_KIT}}', $Versi).Replace('{{TANGGAL}}', $Tanggal).Replace('{{NAMA_DB}}', $NamaDb)
   return $Teks
 }
 
@@ -132,7 +133,7 @@ if ($Migrasi) { SalinDari (Join-Path $Kit 'template-migrasi') }
 
 # Skrip alur kerja di dalam proyek (selalu versi kit terbaru).
 New-Item -ItemType Directory -Force -Path (Join-Path $Target 'scripts\workflow') | Out-Null
-foreach ($sk in 'check-docs.sh', 'check-docs.ps1', 'new-worktree.sh', 'new-worktree.ps1') {
+foreach ($sk in 'check-docs.sh', 'check-docs.ps1', 'new-worktree.sh', 'new-worktree.ps1', 'close-worktree.sh', 'close-worktree.ps1') {
   $src = Join-Path $Kit "scripts\$sk"; $dst = Join-Path $Target "scripts\workflow\$sk"
   if ((Test-Path $dst) -and ((Get-FileHash $src).Hash -eq (Get-FileHash $dst).Hash)) { continue }
   if ((Test-Path $dst) -and -not $Upgrade) { Write-Host "  lewati (sudah ada): scripts/workflow/$sk"; $script:dilewati++; continue }
@@ -171,7 +172,7 @@ foreach ($app in $Apps) {
 
 $wc = Join-Path $Target '.worktree-copy'
 if (-not (Test-Path $wc)) {
-  [System.IO.File]::WriteAllText($wc, "# Berkas/folder yang disalin dari checkout utama ke worktree baru (scripts/new-worktree), satu per baris.`n# Contoh Laravel:`n# vendor`n# .env`n", $Utf8)
+  [System.IO.File]::WriteAllText($wc, "# Berkas/folder yang disalin dari checkout utama ke worktree baru (scripts/workflow/new-worktree), satu per baris.`n# Contoh Laravel:`n# vendor`n# .env`n", $Utf8)
   Write-Host '  buat: .worktree-copy'; $script:dibuat++
 }
 

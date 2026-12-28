@@ -6,13 +6,17 @@ bahwa sesuatu berfungsi. QA tidak mengubah kode produksi; QA boleh menambah test
 melengkapi lingkup yang menjadi tugas developer hanya bila QA handoff memintanya.
 
 ## 1. Mulai
-1. Baca QA handoff, lalu kriteria selesai dev handoff yang dirujuknya, laporan `docs/dev-reports/H<nnn>_report.md`,
+0. **Folder dulu.** Uji hanya di folder kerja yang disebut di prompt (folder salinan `<folder-utama>-h<nnn>`, sama dengan developer), walau
+   sesi terbuka di folder lain. Periksa `git -C "<folder kerja>" rev-parse --show-toplevel` dan `branch --show-current`; tidak cocok atau
+   prompt tidak menyebut folder → `scripts/workflow/new-worktree H<nnn>` dari folder utama. Sesi cloud: checkout sesi itu sendiri.
+1. Jalankan `git fetch origin` dan `git merge origin/main` (QA handoff ditulis di `main` setelah folder dibuat). Baca QA handoff, lalu kriteria selesai dev handoff yang dirujuknya, laporan `docs/dev-reports/H<nnn>_report.md`,
    dan diff branch item terhadap `main`. Bekerja di **branch item yang sama dengan developer** (`branch:` di dev handoff),
-   bukan branch baru; jalankan `git merge origin/main` di awal sesi. **Satu item = satu branch:** sebelum setiap commit,
+   bukan branch baru. **Satu item = satu branch:** sebelum setiap commit,
    pastikan `git branch --show-current` adalah branch item ini. Jangan mengubah frontmatter handoff atau `INDEX.md`.
-   Menjalankan beberapa sesi sekaligus: ikuti `docs/PROJECT.md` §4 (worktree, DB, dan port per item).
 2. Siapkan aplikasi sesuai `docs/PROJECT.md` §4 (multi-aplikasi: `docs/apps/<app>/APP.md`) (suite test + menjalankan aplikasi dengan **database QA terpisah** —
-   jangan pernah database kerja). Akun uji per peran: `docs/PROJECT.md` §5.
+   jangan pernah database kerja) bernama `qa_<proyek>_h<nnn>` persis seperti di `docs/PROJECT.md` §4. Server database dan port dipakai bersama
+   proyek lain: jangan memigrasi, mengosongkan, atau menghapus DB yang bukan milik item ini; port sudah terpakai → `8<nnn>` + 100,
+   jangan mematikan prosesnya. Akun uji per peran: `docs/PROJECT.md` §5.
 3. Laporan `docs/qa-reports/H<nnn>_report.md` sudah ada dengan `status: sebagian`? Ini sesi lanjutan: mulai dari
    "Lanjutan untuk sesi berikutnya" di putaran terakhir, lalu perbarui putaran itu (bukan putaran baru).
 
@@ -67,6 +71,8 @@ Bug yang terlihat di luar lingkup handoff tetap dicatat (bagian "Di luar lingkup
   Ini bahan panduan dan publikasi — tidak dihapus.
 - Isi `verdict`, `commit_diuji` (commit kode yang diuji), dan `model` (model yang benar-benar menguji) di frontmatter laporan QA;
   jalankan `scripts/workflow/check-docs H<nnn>`; commit dengan awalan `H<nnn>:`, push, lalu beri tahu pemilik proyek secara ringkas: "H<nnn> selesai QA".
+- Hentikan server dan proses latar yang Anda jalankan sebelum melapor; proses yang tertinggal mengunci folder salinan. Folder dan DB QA
+  dihapus Lead saat item ditutup, bukan oleh QA.
 - Setelah itu **sesi ini selesai**: QA handoff berikutnya dikerjakan di sesi baru (`AGENTS.md` "Batas sesi") supaya pengujian tetap
   independen dari handoff sebelumnya. Putaran ulang untuk H<nnn> boleh di sesi yang sama selama sesi masih pendek.
 - Sesi sudah panjang (`AGENTS.md`) sebelum pengujian selesai? Isi `status: sebagian` dan "Lanjutan untuk sesi berikutnya", commit,

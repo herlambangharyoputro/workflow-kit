@@ -1,5 +1,36 @@
 # Changelog
 
+## [0.6.0] — 2026-12-29
+### Ditambahkan
+- **`scripts/workflow/close-worktree`** (bash + PowerShell): menghapus folder salinan dan branch lokal satu item. Menolak bila handoff belum
+  `closed` di `main`, commit belum di-merge, ada perubahan yang belum di-commit, ada data ter-ignore ≥ 1 MB yang hanya ada di folder itu,
+  atau folder sedang dipakai (diuji sebelum menghapus, jadi tidak ada penghapusan setengah jalan). Junction/symlink dilepas dulu.
+- `LEAD.md` §5: langkah wajib **Bersihkan** (folder, branch lokal, DB QA) saat menutup item.
+- `check-docs`: peringatan untuk folder item `closed` yang tertinggal, nama DB QA tanpa nama proyek, dan item yang dikerjakan di folder utama.
+- Field `folder:` di template dev dan QA handoff; baris "Hapus DB QA" di `PROJECT.md` §4.
+### Diubah
+- **Satu item = satu folder salinan** `../<folder-utama>-h<nnn>` di laptop (sebelumnya hanya untuk sesi paralel), dipakai Dev, QA, dan semua
+  putaran. Folder utama tetap di `main`. Sesi cloud memakai checkout-nya sendiri.
+- **Prompt wajib memuat path lengkap folder kerja**, juga di path file yang dibaca, sehingga benar walau ditempel di sesi yang terbuka di
+  folder lain (`LEAD.md` §6). Lead menyiapkan foldernya sebelum memberi prompt. Urutan baru: merge `origin/main` dulu, baru baca handoff,
+  karena QA handoff ditulis di `main` setelah folder dibuat.
+- **Nama DB QA** menjadi `qa_<proyek>_h<nnn>` (turunan: `…_test`); port terpakai → +100. DB, port, dan proses proyek lain tidak disentuh.
+- Developer/QA menghentikan server yang mereka jalankan sebelum melapor.
+### Diperbaiki
+- `new-worktree`: branch lokal dengan commit yang belum di-push tidak lagi ditimpa (`worktree add -B`); nama folder benar walau dijalankan
+  dari worktree lain; folder yang sudah ada cukup ditampilkan, bukan galat; handoff dicari juga di `main`/`origin/main`.
+- `LEAD.md` dan `PROJECT.md` menyebut `scripts/new-worktree`; di proyek letaknya `scripts/workflow/new-worktree`.
+- `install.sh` di Git Bash menulis jam UTC berlabel WIB (`TZ=Asia/Jakarta` tidak dikenal di sana); kini `TZ=WIB-7`.
+### Upgrade
+- `PROJECT.md` tidak ditimpa installer. Lead mengubah §4: nama DB QA menjadi `qa_<proyek>_h<nnn>`, menambah baris "Hapus DB QA", dan mengganti
+  paragraf "Sesi paralel"; §3: path lengkap folder utama. Proyek yang DB QA-nya berkas (SQLite) boleh tetap memakai nama berkas lama.
+- Item yang sedang berjalan boleh tetap memakai nama DB lama sampai ditutup. Folder lama yang tertinggal: jalankan `check-docs`, lalu
+  `close-worktree H<nnn>` satu per satu.
+### Pelajaran
+- petaprestasi H005: Lead menulis "buka folder …-h005" di luar prompt, tetapi promptnya sendiri tidak menyebut folder itu.
+- arion_digital dan found-lagi-aja sama-sama memakai `qa_h<nnn>` di satu server MySQL; petaprestasi dan SeftinKitchen sudah menambal sendiri.
+- Per 2026-12-29, sedikitnya 5 dari 14 folder item di laptop tertinggal setelah item ditutup: perintah hapus hanya tampil saat folder dibuat.
+
 ## [0.5.5] — 2026-12-24
 ### Diubah
 - **Model QA: anjuran, bukan larangan** (`LEAD.md` §2, `_templates/qa-handoff.md`, README kit). Tingkat yang sesuai rubrik lebih

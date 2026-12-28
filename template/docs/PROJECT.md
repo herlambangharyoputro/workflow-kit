@@ -38,7 +38,7 @@ hal khusus tiap aplikasi ada di `apps/<app>/APP.md`.
 ## 3. Lingkungan
 | Lingkungan | Keterangan |
 |---|---|
-| Lokal | <!-- OS, DB kerja, DB test --> |
+| Lokal | <!-- path lengkap folder utama (mis. D:\repo\proyek), OS, DB kerja, DB test --> |
 | Demo / staging | <!-- --> |
 | Produksi | <!-- --> |
 
@@ -50,12 +50,17 @@ hal khusus tiap aplikasi ada di `apps/<app>/APP.md`.
 | Pasang dependensi | <!-- --> |
 | Suite test | <!-- --> |
 | Database yang didukung | <!-- perubahan skema wajib lulus di semua yang disebut --> |
-| Jalankan aplikasi untuk QA | <!-- DB QA per item (mis. qa_H<nnn>), port per item (mis. 8<nnn>), flag data demo --> |
+| Jalankan aplikasi untuk QA | DB `qa_{{NAMA_DB}}_h<nnn>`, port `8<nnn>` <!-- perintah membuat DB & menjalankan aplikasi, flag data demo --> |
+| Hapus DB QA (Lead, saat item ditutup) | <!-- perintah menghapus qa_{{NAMA_DB}}_h<nnn> dan turunannya --> |
 
 **Dilarang:** perintah yang menghapus/mengosongkan database kerja (mis. `migrate:fresh`, `db:wipe`) — selalu pakai DB QA terpisah.
 
-**Sesi paralel:** satu folder repo = satu sesi; sesi bersamaan memakai `scripts/new-worktree` (folder `../<repo>-h<nnn>`),
-DB dan port QA sendiri. Berkas yang perlu disalin ke worktree (mis. dependensi terpasang, `.env`): <!-- isi `.worktree-copy` -->.
+**Nama DB QA:** `qa_{{NAMA_DB}}_h<nnn>`; turunannya berakhiran, mis. `qa_{{NAMA_DB}}_h<nnn>_test` untuk suite test. Nama proyek wajib ada: server
+database laptop dipakai bersama proyek lain. DB berawalan lain bukan milik proyek ini — jangan disentuh. **Port** `8<nnn>` juga bisa
+dipakai proyek lain: periksa dulu; terpakai → `8<nnn>` + 100 dan sebut di laporan. Jangan mematikan proses yang bukan milik sesi Anda.
+
+**Folder salinan per item:** di laptop setiap item dikerjakan di `../<folder-utama>-h<nnn>` (`scripts/workflow/new-worktree H<nnn>`), dipakai
+bersama oleh Dev dan QA item itu, dan dihapus Lead saat item ditutup (`scripts/workflow/close-worktree H<nnn>`). Folder utama tetap di `main`. Berkas yang perlu disalin ke worktree (mis. dependensi terpasang, `.env`): <!-- isi `.worktree-copy` -->.
 Jangan symlink folder dependensi ke checkout utama — autoloader/interpreter bisa memuat kode dari branch lain.
 
 ## 5. Peran aplikasi & akun uji

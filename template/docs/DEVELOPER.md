@@ -5,6 +5,10 @@ lalu menulis laporan untuk Lead. Perintah, lingkungan, database yang didukung, d
 `docs/PROJECT.md` (proyek multi-aplikasi: juga `docs/apps/<app>/APP.md` sesuai `app:` di handoff); pola UI di `docs/uiux/STANDAR-UI.md`.
 
 ## 1. Mulai
+0. **Folder dulu.** Kerjakan hanya di folder kerja yang disebut di prompt (folder salinan `<folder-utama>-h<nnn>`), walau sesi terbuka di
+   folder lain. Periksa `git -C "<folder kerja>" rev-parse --show-toplevel` dan `branch --show-current`; tidak cocok atau prompt tidak
+   menyebut folder → pakai `scripts/workflow/new-worktree H<nnn>` dari folder utama (tidak membuat ulang bila sudah ada). Folder utama tetap
+   di `main`. Sesi cloud: checkout sesi itu sendiri.
 1. Baca handoff yang disebut di prompt beserta daftar "Wajib baca"-nya. Mulai hanya bila semua `depends_on`
    sudah `closed` dan handoff berstatus `ready`.
 2. Bila checkpoint 1 adalah gerbang decision, jangan menulis kode sebelum decision itu `accepted`
@@ -49,6 +53,7 @@ di sesi ini? `status: terhenti-butuh-keputusan`, isi "Pertanyaan untuk Lead", la
 Tulis `docs/dev-reports/H<nnn>_report.md` dari `docs/_templates/dev-report.md`. Ringkas: detail teknis panjang
 (daftar file, alasan implementasi) masuk ke **deskripsi PR**, bukan laporan. Putaran perbaikan dari QA
 ditambahkan sebagai bagian "Putaran n" di file yang sama — jangan membuat file baru.
+Hentikan server dan proses latar yang Anda jalankan (proses yang tertinggal mengunci folder salinan saat item ditutup).
 Setelah itu, beri tahu pemilik proyek secara ringkas: "H<nnn> selesai dev" — lalu **sesi ini selesai**. Jangan menerima
 handoff berikutnya di sesi yang sama (`AGENTS.md` "Batas sesi"); putaran perbaikan untuk H<nnn> boleh lanjut di sini selama sesi masih pendek.
 

@@ -68,8 +68,9 @@ APPS="$(echo "$APPS" | tr '[:upper:]' '[:lower:]' | tr -d ' ')"
 MODE=single; [ -n "$APPS" ] && MODE=multi
 if [ "$MODE" = multi ]; then KEEP="multi-app"; DROP="single-app"; else KEEP="single-app"; DROP="multi-app"; fi
 if [ "$MIGRASI" = 1 ]; then KEEP="$KEEP,migrasi"; DROP="$DROP,tanpa-migrasi"; else KEEP="$KEEP,tanpa-migrasi"; DROP="$DROP,migrasi"; fi
-TANGGAL="$(TZ=Asia/Jakarta date '+%Y-%m-%d %H:%M') WIB"
-TS="$(TZ=Asia/Jakarta date '+%Y%m%d-%H%M')"
+TANGGAL="$(TZ=WIB-7 date '+%Y-%m-%d %H:%M') WIB"
+TS="$(TZ=WIB-7 date '+%Y%m%d-%H%M')"
+NAMA_DB="$(basename "$REPO" .git | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9][^a-z0-9]*/_/g')"
 BARIS_APP=""
 if [ "$MODE" = multi ]; then
   IFS=',' read -ra _a <<< "$APPS"
@@ -79,7 +80,7 @@ fi
 
 # Proses penanda <!-- [tag] --> / # [tag] dan placeholder pada satu berkas .md (LF).
 olah() {
-  KEEP="$KEEP" DROP="$DROP" BARIS="$BARIS_APP" NAMA="$NAMA" REPO="$REPO" PEMILIK="$PEMILIK" VERSI="$VERSI" TANGGAL="$TANGGAL" \
+  KEEP="$KEEP" DROP="$DROP" NAMA_DB="$NAMA_DB" BARIS="$BARIS_APP" NAMA="$NAMA" REPO="$REPO" PEMILIK="$PEMILIK" VERSI="$VERSI" TANGGAL="$TANGGAL" \
   perl -0777 -i -pe '
     my %drop = map { $_ => 1 } split /,/, $ENV{DROP};
     s/\r\n/\n/g;
@@ -96,7 +97,7 @@ olah() {
     $_ = join "\n", @baris;
     s/^\| \{\{BARIS_APP\}\} \|$/$ENV{BARIS}/m;
     s/\{\{NAMA_PROYEK\}\}/$ENV{NAMA}/g; s/\{\{REPO\}\}/$ENV{REPO}/g; s/\{\{PEMILIK\}\}/$ENV{PEMILIK}/g;
-    s/\{\{VERSI_KIT\}\}/$ENV{VERSI}/g; s/\{\{TANGGAL\}\}/$ENV{TANGGAL}/g;
+    s/\{\{NAMA_DB\}\}/$ENV{NAMA_DB}/g; s/\{\{VERSI_KIT\}\}/$ENV{VERSI}/g; s/\{\{TANGGAL\}\}/$ENV{TANGGAL}/g;
   ' "$1"
 }
 
@@ -127,7 +128,7 @@ if [ "$MIGRASI" = 1 ] && [ "$UPGRADE" = 0 ]; then salin_dari "$KIT/template-migr
 
 # Skrip alur kerja di dalam proyek (selalu versi kit terbaru).
 mkdir -p "$TARGET/scripts/workflow"
-for sk in check-docs.sh check-docs.ps1 new-worktree.sh new-worktree.ps1; do
+for sk in check-docs.sh check-docs.ps1 new-worktree.sh new-worktree.ps1 close-worktree.sh close-worktree.ps1; do
   dst="$TARGET/scripts/workflow/$sk"
   if [ -e "$dst" ] && cmp -s "$KIT/scripts/$sk" "$dst"; then continue; fi
   if [ -e "$dst" ] && [ "$UPGRADE" = 0 ]; then echo "  lewati (sudah ada): scripts/workflow/$sk"; dilewati=$((dilewati+1)); continue; fi
@@ -164,7 +165,7 @@ if [ "$MODE" = multi ]; then
 fi
 
 if [ ! -e "$TARGET/.worktree-copy" ]; then
-  printf '# Berkas/folder yang disalin dari checkout utama ke worktree baru (scripts/new-worktree), satu per baris.\n# Contoh Laravel:\n# vendor\n# .env\n' > "$TARGET/.worktree-copy"
+  printf '# Berkas/folder yang disalin dari checkout utama ke worktree baru (scripts/workflow/new-worktree), satu per baris.\n# Contoh Laravel:\n# vendor\n# .env\n' > "$TARGET/.worktree-copy"
   echo "  buat: .worktree-copy"; dibuat=$((dibuat+1))
 fi
 
