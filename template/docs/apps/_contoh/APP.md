@@ -24,7 +24,7 @@ tulis di sini hanya yang berbeda. Aplikasi baru ditambahkan dengan menjalankan u
 |---|---|
 | Suite test aplikasi ini | <!-- --> |
 | Menjalankan tahap ini (data) | <!-- input → output, seed --> |
-| Jalankan untuk QA | <!-- DB QA & port per item; rentang port berbeda per aplikasi bila sering paralel --> |
+| Jalankan untuk QA | <!-- DB QA (nama: PROJECT.md §4) & port per item; rentang port berbeda per aplikasi bila sering paralel --> |
 
 ## 5. Peran & akun uji
 | Peran | Akun uji |

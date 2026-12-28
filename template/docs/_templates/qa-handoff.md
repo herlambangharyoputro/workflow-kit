@@ -10,6 +10,7 @@ effort: <medium|high>
 dev_handoff: H000
 app: <app|[app1, app2]|shared>   # [multi-app] aplikasi yang tersentuh (docs/apps/)
 branch: <branch PR yang diuji>
+folder: ../<folder-utama>-h000   # sama dengan dev handoff; path lengkapnya di prompt
 ---
 
 # H000 — Rencana uji: <judul pekerjaan>

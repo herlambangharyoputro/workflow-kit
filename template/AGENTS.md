@@ -72,7 +72,10 @@ Cara serah terima (di titik aman — jangan di tengah suntingan):
 
 ## Aturan yang selalu berlaku
 - Bahasa Indonesia untuk dokumen dan commit; commit untuk item kerja diawali `H<nnn>:`.
-- Jangan pernah menghapus/mengosongkan database kerja; pakai database QA terpisah (`docs/PROJECT.md` §4).
+- Jangan pernah menghapus/mengosongkan database kerja; pakai database QA terpisah `qa_<proyek>_h<nnn>` (`docs/PROJECT.md` §4).
+  Database, port, dan proses milik proyek lain di laptop yang sama tidak disentuh.
+- Developer dan QA bekerja di **folder kerja yang disebut di prompt** (folder salinan `<folder-utama>-h<nnn>`), walau sesi terbuka di folder lain;
+  folder utama tetap di `main`. Sesi cloud memakai checkout-nya sendiri (`docs/README.md` §5).
 - Minta izin sebelum aksi yang tidak bisa dibalik (hapus/timpa file, ubah koneksi DB, pasang paket sistem).
 - Item ber-`risiko: tinggi` (dana nyata, kunci/rahasia, data produksi, deploy) mengikuti **gerbang risiko** (`docs/LEAD.md` §2a).
 - Perintah untuk pemilik proyek ditulis siap salin-tempel dengan label lingkungan (`docs/PROJECT.md` §3), satu blok per perintah.

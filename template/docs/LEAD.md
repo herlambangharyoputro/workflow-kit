@@ -11,7 +11,8 @@ Sesi yang mengubah alur kerja itu sendiri adalah **Arsitek** (`docs/ARSITEK.md`)
    Ada isi di **Serah terima sesi Lead**? Mulai dari langkah pertama yang ditulis di sana. `INDEX-arsip.md` tidak dibaca kecuali perlu.
    **Nomor sesi:** judul bagian itu `(Lead #<n> → Lead #<n+1>)` berarti sesi ini Lead #<n+1>; judul tanpa nomor atau bagian kosong
    berarti Lead #1 (kecuali proyek sudah punya penomoran sendiri — lanjutkan). Sebut nomor itu saat merujuk sesi Lead lain.
-2. `git pull` di `main`; lihat branch item yang sedang berjalan (kolom Branch di `INDEX.md`).
+2. Pastikan folder utama ada di `main` (`git branch --show-current`; pekerjaan item ada di folder salinannya, bukan di sini), lalu
+   `git pull`; lihat branch item yang sedang berjalan (kolom Branch di `INDEX.md`).
 3. Jawab sesuai perintah pemilik proyek:
 
 | Pemilik proyek bilang | Lead melakukan |
@@ -30,9 +31,11 @@ baca file laporannya.
 
 ## 2. Menulis dev handoff
 - Daftarkan baris di `INDEX.md` **dulu**, lalu tulis `dev-handoff/H<nnn>_<slug>_<ts>.md` dari
-  `_templates/dev-handoff.md`, termasuk nama branch item di frontmatter `branch: h<nnn>-<slug>`.
+  `_templates/dev-handoff.md`, termasuk frontmatter `branch: h<nnn>-<slug>` dan `folder: ../<folder-utama>-h<nnn>`.
   Proyek multi-aplikasi: isi `app:` (`<app>`, daftar, atau `shared`) dan beri tag di nama file `H<nnn>_<app>_<slug>_<ts>.md`. Handoff + decision
   `proposed` + baris asumsi di-commit dan di-push **langsung ke `main`** sebelum prompt developer diberikan.
+- Setelah push, Lead di laptop **menyiapkan folder salinan**: `scripts/workflow/new-worktree H<nnn>` dari folder utama. Path lengkap
+  yang ditampilkannya ditulis di prompt (§6). Dev, QA, dan semua putaran item itu memakai folder yang sama.
 - Developer harus bisa mengerjakannya **tanpa konteks chat**. Isi wajib: wajib baca (≤ 5 file/id),
   ruang lingkup + bukan lingkup, kontrak teknis (rute/endpoint, skema/migrasi, izin, komponen UI), kriteria selesai
   yang bisa diuji (termasuk test penolakan akses per peran), gerbang ⏸, rekomendasi model/effort + alasan, kolom `riset`.
@@ -113,7 +116,12 @@ persetujuannya). Lalu di `main`, satu commit penutupan:
 5. Frontmatter: dev handoff `status: closed` + `closed:`; QA handoff `status: done`.
 6. Perbarui `INDEX.md` (status, Sekarang/Antre, id terpakai). Tabel **Selesai** hanya menyimpan 10 baris terakhir; baris lebih
    lama, finding `resolved`, dan decision `superseded` dipindah ke `INDEX-arsip.md`. Jalankan `scripts/workflow/check-docs` (tanpa id) di `main`.
-7. Push ke `main`, sebutkan handoff berikutnya. Branch item boleh dihapus.
+7. Push ke `main`.
+8. **Bersihkan** (wajib, dari folder utama): `scripts/workflow/close-worktree H<nnn>` menghapus folder salinan dan branch lokal; lalu hapus
+   DB QA item itu dan turunannya dengan perintah di `PROJECT.md` §4. Hanya DB berawalan nama proyek ini — server database dipakai
+   bersama proyek lain. Skrip menolak? Jangan dipaksa: selesaikan sebabnya (folder masih dibuka → minta pemilik proyek menutup jendela/
+   sesinya), atau catat di serah terima. Branch di origin boleh dihapus.
+9. Jalankan `scripts/workflow/check-docs` sekali lagi: tidak ada peringatan folder item yang tertinggal. Sebutkan handoff berikutnya.
 
 ## 6. Format prompt
 **Hanya Lead yang menulis prompt**; prompt buatan sesi Developer/QA tidak dipakai (`AGENTS.md` "Batas sesi").
@@ -122,16 +130,31 @@ Prompt hanya berisi penunjuk ke file — isi tetap di handoff, sehingga prompt t
 Prompt putaran perbaikan boleh ditempel di sesi developer yang sama bila sesi itu masih pendek. Baris "Baca …" bersyarat, sehingga
 prompt yang sama berlaku di sesi lama maupun sesi baru — pemilik proyek tidak perlu menyuntingnya.
 
+**Prompt wajib menyebut folder kerja dengan path lengkap** (keluaran `new-worktree`, mis. `D:\repo\proyek-h027`), juga di path file yang
+harus dibaca, untuk Developer, QA, dan setiap putaran. Prompt harus benar walau ditempel di sesi yang terbuka di folder lain; petunjuk
+di luar prompt ("buka folder …") hanya pelengkap. Jangan menyisakan `<…>` di prompt yang diberikan.
+
 ````
 Tingkat: <tinggi|menengah|ringan> (= <model dari PROJECT.md §2>) · Effort: <low|medium|high> · Repo: <repo dari docs/PROJECT.md>
 Peran: <Developer|QA> untuk H<nnn> (putaran <n>)
 
-Bila belum dibaca di sesi ini: baca docs/<DEVELOPER|QA>.md, lalu docs/<dev|qa>-handoff/H<nnn>_<slug>_<ts>.md.
-Branch: h<nnn>-<slug> (buat dari main bila belum ada; selalu git merge origin/main dulu). <Fokus putaran ini: …>
-<Bila sesi berjalan paralel: folder ../<repo>-h<nnn> (scripts/new-worktree), DB & port QA per item sesuai docs/PROJECT.md §4.>
-Tulis laporan di docs/<dev|qa>-reports/H<nnn>_report.md sesuai template (isi field model:), jalankan
-scripts/workflow/check-docs H<nnn>, commit dengan awalan "H<nnn>:". Sesi ini hanya untuk H<nnn>.
+Folder kerja: <path lengkap folder salinan> · Branch: h<nnn>-<slug>
+Semua baca, tulis, dan perintah dilakukan di folder kerja itu, bukan di folder utama, walau sesi ini terbuka di folder lain
+(awali perintah dengan cd "<path lengkap folder salinan>"). Folder belum ada: jalankan scripts/workflow/new-worktree H<nnn> dari folder utama.
+
+1. Di folder kerja: pastikan branch benar, lalu git fetch origin dan git merge origin/main (handoff terbaru ikut masuk).
+2. Bila belum dibaca di sesi ini: baca <path lengkap folder salinan>/docs/<DEVELOPER|QA>.md, lalu
+   <path lengkap folder salinan>/docs/<dev|qa>-handoff/H<nnn>_<slug>_<ts>.md.
+3. Kerjakan. DB dan port QA sesuai docs/PROJECT.md §4. <Fokus putaran ini: …>
+4. Tulis laporan di docs/<dev|qa>-reports/H<nnn>_report.md sesuai template (isi field model:), jalankan
+   scripts/workflow/check-docs H<nnn>, commit dengan awalan "H<nnn>:". Sesi ini hanya untuk H<nnn>.
 ````
+
+- **Claude Code:** bisa bekerja di folder salinan dari sesi yang terbuka di folder lain, tetapi bisa meminta izin akses. Paling mulus:
+  buka folder salinannya; pilihan lain: `/add-dir <path lengkap>` sebelum menempel prompt.
+- **Sesi cloud** (punya checkout sendiri, tanpa folder salinan): ganti bagian "Folder kerja …" sampai "… dari folder utama." dengan
+  `Folder kerja: checkout sesi cloud ini · Branch: h<nnn>-<slug> (buat dari origin/main bila belum ada)` dan pakai path relatif di langkah 2.
+- **Lead di cloud** tidak tahu path laptop: minta path folder utama ke pemilik proyek, atau pakai yang tercatat di `PROJECT.md` §3.
 
 Prompt pembuka sesi Lead baru (serah terima, `AGENTS.md` "Sesi panjang"):
 

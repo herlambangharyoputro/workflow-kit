@@ -45,6 +45,22 @@ if [ -f docs/INDEX.md ]; then
   [ "$sz" -le 12000 ] || W "docs/INDEX.md $sz byte (> 12000): pindahkan baris Selesai lama, finding resolved, decision superseded ke docs/INDEX-arsip.md (LEAD.md §5)"
 fi
 
+# Nama DB QA wajib memuat nama proyek: server database laptop dipakai bersama proyek lain.
+berkas_profil="$(ls docs/PROJECT.md docs/apps/*/APP.md 2>/dev/null)"
+if [ -n "$berkas_profil" ] && ! grep -qE 'qa_[a-z0-9_]+_h<nnn>' $berkas_profil && grep -qE 'qa_[hH]<nnn>([^./]|$)' $berkas_profil; then
+  W "nama DB QA tanpa nama proyek (qa_h<nnn>) di: $(grep -lE 'qa_[hH]<nnn>([^./]|$)' $berkas_profil | tr '\n' ' ')- pakai qa_<proyek>_h<nnn> (PROJECT.md §4)"
+fi
+
+# Folder salinan (worktree) milik item yang sudah ditutup.
+utama="$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")"
+if [ -z "$ID" ]; then
+  for w in "$utama"-h[0-9][0-9][0-9]; do
+    [ -d "$w" ] || continue
+    n="H${w##*-h}"; h="$(ls docs/dev-handoff/${n}_*.md 2>/dev/null | head -1)"
+    [ -n "$h" ] && [ "$(fm status "$h" | awk '{print $1}')" = closed ] && W "folder $(basename "$w") masih ada padahal $n sudah closed: scripts/workflow/close-worktree $n (LEAD.md §5)"
+  done
+fi
+
 # --- 2. Item --------------------------------------------------------------------------------------------------------
 if [ -n "$ID" ]; then
   [[ "$ID" =~ ^H?[0-9]{3}$ ]] || { echo "Id tidak valid: $ID"; exit 1; }
@@ -57,6 +73,9 @@ if [ -n "$ID" ]; then
   if [ "$REF" = HEAD ] && [ -n "$handoff" ]; then
     br="$(fm branch "$handoff")"; cur="$(git branch --show-current)"
     if [ -n "$br" ] && [ "${br#<}" = "$br" ] && [ "$br" != "$cur" ]; then G "branch sekarang '$cur', handoff menetapkan '$br'"; fi
+  fi
+  if [ "$REF" = HEAD ] && [ -z "${CLAUDE_CODE_REMOTE:-}" ] && [ "$(git rev-parse --path-format=absolute --git-dir)" = "$(git rev-parse --path-format=absolute --git-common-dir)" ]; then
+    W "item $ID dikerjakan di folder utama; di laptop pakai folder salinan $(basename "$utama")-h${ID#H} (docs/README.md §5)"
   fi
   diffnames="$(git diff --name-only "$BASE" "$REF")"
   [ "$REF" = HEAD ] && diffnames="$diffnames"$'\n'"$(git status --porcelain | awk '{print $NF}')"

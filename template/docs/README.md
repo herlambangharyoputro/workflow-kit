@@ -79,8 +79,10 @@ Alur kerja: **workflow-kit {{VERSI_KIT}}** (adopsi & upgrade: decision `D-H000-*
   Status item hanya di `INDEX.md`.
 - **Penutupan:** branch item di-merge ke `main` dengan **merge commit, bukan squash** (laporan yang dihapus tetap ada di
   riwayat), lalu Lead membuat satu commit penutupan di `main` (`LEAD.md` §5).
-- **Sesi paralel:** satu folder repo = satu sesi. Sesi yang berjalan bersamaan memakai worktree sendiri
-  (`scripts/workflow/new-worktree`) dengan DB dan port QA sendiri (`PROJECT.md` §4).
+- **Satu item = satu folder salinan** (laptop): `../<folder-utama>-h<nnn>`, dibuat Lead dengan `scripts/workflow/new-worktree` sebelum prompt
+  diberikan, dipakai Dev, QA, dan semua putaran item itu (satu sesi pada satu waktu), dengan DB dan port QA sendiri (`PROJECT.md` §4).
+  Path lengkapnya wajib ada di prompt (`LEAD.md` §6). Folder utama tetap di `main` untuk Lead. Sesi cloud memakai checkout-nya sendiri.
+- **Saat item ditutup** Lead menghapus folder itu (`scripts/workflow/close-worktree`) dan DB QA-nya (`LEAD.md` §5).
 - Perubahan alur kerja dikerjakan sesi **Arsitek** lewat PR (`ARSITEK.md`).
 - **Pemeriksaan otomatis:** `scripts/workflow/check-docs` (frontmatter, id, status; dengan id item: branch, file milik Lead,
   laporan & field `model`, berkas rahasia/besar di diff). Developer/QA menjalankannya sebelum melapor; Lead sebelum merge dan setelah menutup.

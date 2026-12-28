@@ -9,11 +9,12 @@ Claude Code, dengan luaran publikasi bila ada. Lahir dan diuji di proyek SIMANTA
 | `template/` | berkas yang disalin ke root repo proyek: `AGENTS.md` (titik masuk semua agen), `CLAUDE.md` (mengimpor `AGENTS.md`), dan `docs/` |
 | `template-migrasi/` | tambahan untuk proyek dengan alur kerja lama: `docs/MIGRASI.md` dan decision `D-H000-02` |
 | `scripts/install.sh`, `scripts/install.ps1` | memasang `template/` ke repo proyek tanpa menimpa berkas yang sudah ada |
-| `scripts/new-worktree.sh`, `scripts/new-worktree.ps1` | menyiapkan worktree per item kerja untuk sesi paralel |
+| `scripts/new-worktree.sh`, `scripts/new-worktree.ps1` | menyiapkan folder salinan (worktree) per item kerja untuk Dev dan QA |
+| `scripts/close-worktree.sh`, `scripts/close-worktree.ps1` | menghapus folder salinan dan branch lokal item yang sudah ditutup, dengan pemeriksaan keamanan |
 | `scripts/check-docs.sh`, `scripts/check-docs.ps1` | pemeriksaan otomatis (frontmatter, id, status; per item: branch, file milik Lead, laporan & `model`, rahasia/berkas besar di diff) |
-
-Installer menyalin `check-docs` dan `new-worktree` ke `scripts/workflow/` di proyek, sehingga agen mana pun (lokal/cloud) bisa menjalankannya.
 | `VERSION`, `CHANGELOG.md` | versi kit |
+
+Installer menyalin `check-docs`, `new-worktree`, dan `close-worktree` ke `scripts/workflow/` di proyek, sehingga agen mana pun (lokal/cloud) bisa menjalankannya.
 
 ## Konsep singkat
 - **Peran** (satu sesi Claude Code per peran): Lead (brainstorming, menulis handoff, review, menutup item), Developer, QA
@@ -84,13 +85,23 @@ tidak ada dua sistem aktif. Caranya:
 
 Id baru melanjutkan dari nomor main lama tertinggi; id lama dicatat di `legacy_id` sehingga commit dan komentar kode lama tetap bisa ditelusuri.
 
-## Sesi paralel
-Dari dalam repo proyek:
+## Satu item = satu folder salinan
+Di laptop setiap item dikerjakan di foldernya sendiri; Dev, QA, dan semua putaran item itu memakai folder yang sama. Folder utama tetap
+di `main` untuk Lead. Dari folder utama proyek:
 ```powershell
-D:\workflow-kit\scripts\new-worktree.ps1 H027
+.\scripts\workflow\new-worktree.ps1 H027
 ```
-Membuat `..\<repo>-h027` di branch dari frontmatter `branch:` dev handoff H027 (dari `origin` bila sudah ada, atau baru dari
-`origin/main`), lalu menyalin berkas di `.worktree-copy` (mis. `vendor`, `.env`). Satu folder = satu sesi.
+Membuat `..\<folder-utama>-h027` di branch dari frontmatter `branch:` dev handoff H027 (dari `origin` bila sudah ada, atau baru dari
+`origin/main`), lalu menyalin berkas di `.worktree-copy` (mis. `vendor`, `.env`). Path lengkap yang
+ditampilkan ditulis Lead di prompt, sehingga prompt benar walau ditempel di sesi yang terbuka di folder lain. Setelah item ditutup:
+```powershell
+.\scripts\workflow\close-worktree.ps1 H027 -Cek   # periksa saja
+.\scripts\workflow\close-worktree.ps1 H027
+```
+Skrip menolak bila handoff belum `closed`, commit belum ada di `main`, ada perubahan yang belum di-commit, ada data ter-ignore yang hanya
+ada di folder itu, atau folder sedang dipakai. `check-docs` memperingatkan folder item `closed` yang masih tertinggal.
+
+**DB QA** bernama `qa_<proyek>_h<nnn>`: server database laptop dipakai bersama proyek lain, jadi `qa_h<nnn>` saja akan bentrok.
 
 ## Repo yang strukturnya sudah seperti kit
 Repo yang `docs/`-nya sudah berisi `INDEX.md` dan `dev-handoff/` (mis. SIMANTARA, asal kit) tetapi tidak dipasang lewat installer:
@@ -111,9 +122,10 @@ bagian baru, lalu commit. Pelajaran dari proyek yang berlaku umum dibawa balik k
 - `check-docs.sh`: diuji (data nyata SIMANTARA + kasus pelanggaran: status/nama file, branch, file milik Lead, rahasia, berkas besar,
   token, laporan & `model`, pemeriksaan ref oleh Lead). `check-docs.ps1`: **belum diuji** di Windows.
 - `install.sh --upgrade`: diuji (0.3.0 → 0.4.0, mode multi & migrasi aktif, tree kotor ditolak). `install.ps1 -Upgrade`: **belum diuji**.
-- `new-worktree.sh`: diuji (branch baru & yang sudah ada di origin, salin `.worktree-copy`).
+- `new-worktree` dan `close-worktree` (`.sh` di Git Bash dan `.ps1` di Windows PowerShell 5.1): diuji di 0.6.0 — folder sudah ada, dijalankan
+  dari worktree lain, commit lokal belum di-push, item belum closed/belum di-merge, berkas belum di-commit, data ter-ignore, folder
+  terkunci, junction di `vendor`, dan sisa folder tak terdaftar. Belum diuji di Linux/macOS.
 - `install.sh`: diuji untuk mode satu/multi aplikasi, migrasi, deteksi alur lama, pemasangan ulang, dan template ber-CRLF.
 - `install.ps1`: diuji di Windows PowerShell 5.1 — deteksi alur kerja lama (GAGAL + saran `git mv`) dan mode multi + migrasi
   (indoskillmap, 30 Okt 2026: 33 berkas, tanpa sisa penanda). Mode satu aplikasi di Windows belum diuji ulang sejak perbaikan CRLF 0.2.0.
-- `new-worktree.ps1`: diuji di Windows PowerShell 5.1 (branch baru dari `origin/main`, salin `.worktree-copy`).
 - Skrip `.ps1` sengaja hanya berisi karakter ASCII (PowerShell 5.1 membaca skrip tanpa BOM sebagai ANSI).
