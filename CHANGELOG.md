@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.1] — 2026-12-31
+### Diubah
+- **Lead menyebut nomor sesinya** di jawaban pertama ("Saya Lead #<n> <nama proyek>") dan menamai sesinya bila klien mendukung (`LEAD.md` §1, prompt
+  pembuka di §6, `docs/tutorial/` bab 1 dan 5). Prompt pembuka tetap tanpa nomor.
+### Pelajaran
+- Sejak 0.7.0 prompt pembuka tidak memuat nomor, sehingga di daftar percakapan semua sesi Lead terlihat sama.
+
 ## [0.8.0] — 2026-12-31
 ### Ditambahkan
 - **`docs/tutorial/` (Panduan Pengembang)** untuk orang yang meneruskan aplikasi: tujuh bab umum dan `proyek.md` yang diisi Lead per proyek.

@@ -60,12 +60,12 @@ Peran: Lead (sesi baru)
 
 Folder utama: D:\repo\inventaris. Semua baca, tulis, dan perintah dilakukan di sana, walau sesi ini terbuka di folder lain.
 Baca AGENTS.md dan docs/LEAD.md di folder itu, lalu ikuti LEAD.md §1: mulai dari "Serah terima sesi Lead" di docs/INDEX.md
-(nomor sesi ini ada di judulnya).
+(nomor sesi ini ada di judulnya). Awali jawaban pertama dengan "Saya Lead #(nomor itu) (nama proyek)".
 Pemicu: status
 ```
 
 Pemicu `status` aman untuk latihan: Lead hanya membaca catatan lalu merangkum apa yang sedang dikerjakan, apa yang tertahan, dan keputusan
-apa yang ditunggu dari Anda.
+apa yang ditunggu dari Anda. Jawabannya diawali nomor sesi, misalnya "Saya Lead #4 Inventaris".
 
 Agen bisa meminta izin sebelum menjalankan perintah. Baca perintahnya dulu. Bila tidak paham, tanyakan artinya sebelum mengizinkan.
 

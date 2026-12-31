@@ -13,6 +13,8 @@ Sesi yang mengubah alur kerja itu sendiri adalah **Arsitek** (`docs/ARSITEK.md`)
    Ada isi di **Serah terima sesi Lead**? Mulai dari langkah pertama yang ditulis di sana. `INDEX-arsip.md` tidak dibaca kecuali perlu.
    **Nomor sesi:** judul bagian itu `(Lead #<n> → Lead #<n+1>)` berarti sesi ini Lead #<n+1>; judul tanpa nomor atau bagian kosong
    berarti Lead #1 (kecuali proyek sudah punya penomoran sendiri — lanjutkan). Sebut nomor itu saat merujuk sesi Lead lain.
+   **Jawaban pertama setiap sesi Lead diawali "Saya Lead #<n> <nama proyek>"**, supaya pemilik proyek bisa membedakan sesi-sesinya. Bila klien
+   menyediakan alat untuk menamai sesi, namai juga sesi ini "<nama proyek> Lead #<n>"; bila tidak ada, lewati.
 2. Pastikan folder utama ada di `main` (`git branch --show-current`; pekerjaan item ada di folder salinannya, bukan di sini), lalu
    `git pull`; lihat branch item yang sedang berjalan (kolom Branch di `INDEX.md`).
 3. Jawab sesuai perintah pemilik proyek:
@@ -178,7 +180,7 @@ Peran: Lead (sesi baru)
 
 Folder utama: <path lengkap folder utama>. Semua baca, tulis, dan perintah dilakukan di sana, walau sesi ini terbuka di folder lain.
 Baca AGENTS.md dan docs/LEAD.md di folder itu, lalu ikuti LEAD.md §1: mulai dari "Serah terima sesi Lead" di docs/INDEX.md
-(nomor sesi ini ada di judulnya).
+(nomor sesi ini ada di judulnya). Awali jawaban pertama dengan "Saya Lead #(nomor itu) (nama proyek)".
 Pemicu: <mis. H027 selesai dev, atau "lanjutkan">
 ````
 
