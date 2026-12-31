@@ -7,6 +7,8 @@ Alur kerja: **workflow-kit {{VERSI_KIT}}** (adopsi & upgrade: decision `D-H000-*
 `_templates/`, dan aturan di file ini generik; semua hal khusus proyek ada di `PROJECT.md`<!-- [multi-app] --> dan `apps/<app>/APP.md`<!-- [/multi-app] -->.
 
 ## 1. Mulai dari mana
+Semua peran: `AGENTS.md` di root repo lebih dulu, bila belum termuat di sesi ini.
+
 | Saya… | Baca |
 |---|---|
 | Lead | `LEAD.md` → `PROJECT.md` → `INDEX.md` → `requirements/ASUMSI.md` |

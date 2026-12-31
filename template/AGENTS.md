@@ -32,21 +32,31 @@ Semua yang perlu diketahui ada di file, bukan di riwayat chat — sesi baru tida
 mengirim ulang seluruh konteks sesi, jadi sesi pendek lebih murah dan lebih teliti daripada sesi panjang.
 - **Developer dan QA: satu handoff = satu sesi.** Setelah melapor "H<nnn> selesai dev/QA", sesi berhenti; handoff berikutnya
   dikerjakan di sesi baru (tab baru atau `/clear`), walau untuk peran yang sama. Putaran perbaikan untuk handoff yang **sama**
-  boleh lanjut di sesi itu selama konteksnya masih pendek.
-- **Lead: beberapa handoff per sesi**, sesi baru setelah ±2–3 handoff ditutup.
+  boleh lanjut di sesi itu selama konteksnya masih pendek dan jedanya di bawah 1 jam.
+- **Jeda lebih dari 1 jam = sesi baru, untuk semua peran.** Cache konteks kedaluwarsa setelah ±1 jam, sehingga pesan berikutnya di sesi
+  lama memproses ulang seluruh konteks dengan harga penuh. Pemilik proyek cukup menempel prompt di sesi baru; semua isinya ada di file.
+- **Lead: beberapa handoff per sesi** selama jedanya di bawah 1 jam; sesi baru setelah jeda lebih lama atau ±2–3 handoff ditutup.
+  Karena itu Lead memperbarui **Serah terima sesi Lead** setiap kali memberi prompt Dev/QA (`docs/LEAD.md` §6), bukan hanya di akhir.
 - **Model dan effort dipilih sebelum pesan pertama** dan tidak diganti di tengah sesi (ganti model = cache konteks hilang dan
   seluruh konteks diproses ulang dengan harga penuh). Butuh model lain → sesi baru.
 - **Pilihan model dan effort ada di tangan pemilik proyek.** Tingkat/model dari Lead adalah rekomendasi: agen boleh mengingatkan
   risikonya sekali, lalu mengikuti pilihan pemilik proyek (model QA: `docs/LEAD.md` §2).
-- Prompt dari Lead ditempel **apa adanya**, di sesi lama maupun sesi baru. Baris "Bila belum dibaca di sesi ini: baca docs/<PERAN>.md …"
+- Prompt dari Lead ditempel **apa adanya**, di sesi lama maupun sesi baru. Baris "Bila belum dibaca di sesi ini: baca AGENTS.md, docs/<PERAN>.md …"
   dinilai oleh agen sendiri: sesi baru membacanya, sesi yang sama (putaran perbaikan) tidak membaca ulang.
 - **Hanya Lead yang menulis prompt.** Developer dan QA tidak menulis prompt untuk siapa pun — tidak untuk dirinya, sesi baru,
   peran lain, maupun Lead. Keluaran mereka: laporan di file + satu baris pemicu ke pemilik proyek ("H<nnn> selesai dev").
 
 ## Hemat token
-- Baca bagian yang perlu (`grep -n`, rentang baris, § yang dirujuk), bukan seluruh file; jangan membaca ulang file yang sudah dibaca di sesi ini.
+Isi file yang dibaca terbawa di setiap giliran berikutnya, jadi membaca adalah biaya terbesar yang bisa dihemat. Aturan ini membatasi **cara**
+membaca, bukan cakupan pemeriksaan: file berisiko tetap diperiksa lengkap, per bagian.
+- **Ukur dulu, baru baca:** `wc -l <file>`. Sampai 300 baris boleh dibaca utuh; lebih dari itu cari dulu dengan `grep -n`, lalu baca rentangnya
+  (`sed -n '120,220p'`, ≤ 200 baris sekali baca). Jangan menggabungkan beberapa file utuh dalam satu `cat`.
+- Baca saat dibutuhkan untuk langkah yang sedang dikerjakan, bukan "seluruh modul dulu". Mulai dari fungsi atau rentang yang ditunjuk handoff.
+- Jangan membaca ulang file yang sudah dibaca di sesi ini, kecuali bagian yang berubah.
 - Test: jalankan dengan output ringkas dan tampilkan yang gagal saja (mode quiet, `| tail -n 40`); output penuh hanya untuk test yang diselidiki.
-- Diff: mulai dari `git diff --stat`, lalu buka file yang relevan saja. Log, dump DB, dan file data tidak ditampilkan utuh (`head`, `tail`, `grep`, hitungan).
+- Diff: mulai dari `git diff --stat main...HEAD`, lalu per file (`git diff main...HEAD -- <file>`). Laporan, bukti, dan berkas hasil generate
+  tidak ikut: `-- . ':(exclude)docs' ':(exclude)*.lock'`; dokumen yang memang diperiksa dibuka sendiri.
+- Log, dump DB, dan file data tidak ditampilkan utuh (`head`, `tail`, `grep`, hitungan).
 - Screenshot disimpan sebagai bukti, tidak dibuka ulang kecuali untuk memeriksa bug tertentu.
 - Lapor ke pemilik proyek secara ringkas; isi lengkap ada di file laporan. Pemilik proyek cukup meneruskan pemicu ke Lead
   ("H<nnn> selesai dev"), tidak menempel jawaban sesi Developer/QA.
@@ -56,7 +66,7 @@ Sesi yang terlalu panjang mulai lupa keputusan awal dan mengulang pekerjaan. **L
 pemilik proyek dan menyerahkan pekerjaan ke sesi baru** bila salah satu tanda ini muncul:
 - klien memadatkan/meringkas konteks (mis. pesan *context compacted*, *summarized*), atau konteks terasa hampir penuh;
 - Anda membaca ulang berkas yang sudah dibaca, atau ragu tentang keputusan yang dibuat di awal sesi;
-- batas sesi di atas tercapai (Lead ±2–3 handoff ditutup; Developer/QA: handoff berikutnya, atau putaran perbaikan ke-3 di sesi yang sama);
+- batas sesi di atas tercapai (jeda lebih dari 1 jam; Lead ±2–3 handoff ditutup; Developer/QA: handoff berikutnya, atau putaran perbaikan ke-3 di sesi yang sama);
 - pemilik proyek meminta.
 
 Cara serah terima (di titik aman — jangan di tengah suntingan):
@@ -66,7 +76,7 @@ Cara serah terima (di titik aman — jangan di tengah suntingan):
    Developer/QA (pekerjaan belum selesai) → bagian putaran di laporan dengan `status: sebagian` + "Lanjutan untuk sesi
    berikutnya" (≤ 8 baris: apa yang selesai, yang belum, langkah pertama). Rujuk file/commit, jangan salin isinya.
 3. Beri tahu pemilik proyek:
-   - Lead → **prompt pembuka Lead #<n+1>** yang siap tempel (`docs/LEAD.md` §6) — hanya penunjuk ke file.
+   - Lead → **prompt pembuka sesi Lead** yang siap tempel (`docs/LEAD.md` §6) — hanya penunjuk ke file, sama untuk setiap pergantian.
    - Developer/QA → cukup satu baris "H<nnn> sebagian dev/QA — sesi sudah panjang", **tanpa prompt**. Pemilik proyek membuka
      sesi baru dan menempel ulang prompt Lead untuk H<nnn>; sesi baru melanjutkan dari "Lanjutan untuk sesi berikutnya".
 

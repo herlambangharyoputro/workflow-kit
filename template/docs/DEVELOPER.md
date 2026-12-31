@@ -4,6 +4,9 @@ Developer mengerjakan satu dev handoff (`docs/dev-handoff/H<nnn>_*.md`) sampai k
 lalu menulis laporan untuk Lead. Perintah, lingkungan, database yang didukung, dan konvensi kode proyek ada di
 `docs/PROJECT.md` (proyek multi-aplikasi: juga `docs/apps/<app>/APP.md` sesuai `app:` di handoff); pola UI di `docs/uiux/STANDAR-UI.md`.
 
+**Membaca hemat** (lengkapnya `AGENTS.md` "Hemat token"; baca file itu bila belum termuat di sesi ini): ukur dulu dengan `wc -l`; file > 300 baris
+dicari dengan `grep -n` lalu dibaca per rentang ≤ 200 baris; mulai dari fungsi/rentang yang ditunjuk handoff, bukan seluruh modul; tidak membaca ulang yang sudah dibaca.
+
 ## 1. Mulai
 0. **Folder dulu.** Kerjakan hanya di folder kerja yang disebut di prompt (folder salinan `<folder-utama>-h<nnn>`), walau sesi terbuka di
    folder lain. Periksa `git -C "<folder kerja>" rev-parse --show-toplevel` dan `branch --show-current`; tidak cocok atau prompt tidak
@@ -55,7 +58,8 @@ Tulis `docs/dev-reports/H<nnn>_report.md` dari `docs/_templates/dev-report.md`. 
 ditambahkan sebagai bagian "Putaran n" di file yang sama — jangan membuat file baru.
 Hentikan server dan proses latar yang Anda jalankan (proses yang tertinggal mengunci folder salinan saat item ditutup).
 Setelah itu, beri tahu pemilik proyek secara ringkas: "H<nnn> selesai dev" — lalu **sesi ini selesai**. Jangan menerima
-handoff berikutnya di sesi yang sama (`AGENTS.md` "Batas sesi"); putaran perbaikan untuk H<nnn> boleh lanjut di sini selama sesi masih pendek.
+handoff berikutnya di sesi yang sama (`AGENTS.md` "Batas sesi"); putaran perbaikan untuk H<nnn> boleh lanjut di sini selama sesi masih
+pendek dan jedanya di bawah 1 jam.
 
 ## 5. Lingkungan
 Perintah test, catatan container cloud, dan lingkungan lokal: `docs/PROJECT.md` §3–§4. Kendala lingkungan baru

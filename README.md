@@ -12,6 +12,7 @@ Claude Code, dengan luaran publikasi bila ada. Lahir dan diuji di proyek SIMANTA
 | `scripts/new-worktree.sh`, `scripts/new-worktree.ps1` | menyiapkan folder salinan (worktree) per item kerja untuk Dev dan QA |
 | `scripts/close-worktree.sh`, `scripts/close-worktree.ps1` | menghapus folder salinan dan branch lokal item yang sudah ditutup, dengan pemeriksaan keamanan |
 | `scripts/check-docs.sh`, `scripts/check-docs.ps1` | pemeriksaan otomatis (frontmatter, id, status; per item: branch, file milik Lead, laporan & `model`, rahasia/berkas besar di diff) |
+| `scripts/usage-report.py` | mengukur pemakaian token sesi Claude Code di laptop per peran (hanya angka); dijalankan dari repo kit, tidak disalin ke proyek |
 | `VERSION`, `CHANGELOG.md` | versi kit |
 
 Installer menyalin `check-docs`, `new-worktree`, dan `close-worktree` ke `scripts/workflow/` di proyek, sehingga agen mana pun (lokal/cloud) bisa menjalankannya.
@@ -35,6 +36,27 @@ Installer menyalin `check-docs`, `new-worktree`, dan `close-worktree` ke `script
 - **Sesi panjang**: Lead, Developer, dan QA wajib memberi tahu pemilik proyek dan serah terima ke sesi baru (`AGENTS.md`).
 - **Gerbang risiko** (`LEAD.md` §2a): item yang menyentuh dana nyata, kunci/rahasia, data produksi, atau deploy wajib decision,
   simulasi/dry-run, canary, dan langkah nyata selalu dijalankan pemilik proyek.
+
+## Hemat token
+Aturannya ada di `AGENTS.md` ("Batas sesi", "Hemat token") dengan ringkasan di setiap file peran. Pokoknya:
+- **Prompt menyuruh membaca `AGENTS.md`.** Klien hanya memuatnya otomatis bila sesi dibuka di folder proyek; dari folder induk
+  (mis. `D:\datascience` untuk banyak proyek) aturan itu tidak pernah terbaca.
+- **Ukur dulu, baru baca**; file > 300 baris dibaca per rentang, diff per file.
+- **Jeda lebih dari 1 jam → sesi baru**, terutama Lead: cache sudah kedaluwarsa. Prompt pembuka Lead sama untuk setiap pergantian (`LEAD.md` §6).
+
+Mengukur hasilnya (Python 3.8+, tanpa paket tambahan, isi percakapan tidak ditampilkan):
+```powershell
+python scripts\usage-report.py --hari 7
+python scripts\usage-report.py --mulai 2027-01-01 --sampai 2027-01-08 --proyek simantara
+```
+Yang dibandingkan antar periode: `unit/sesi` per peran, `% dingin`, `AGENTS` (sesi yang memuat aturan), dan `besar`.
+
+**Pengaturan klien** (sekali per laptop, `~/.claude/settings.json`): skill dan konektor yang tidak dipakai ikut terkirim di setiap sesi.
+Matikan dengan `"skillOverrides": {"anthropic-skills:<nama>": "off"}` dan `"deniedMcpServers": [{"serverName": "claude.ai <Nama>"}]`
+(teruji di Claude Code 2.1.358; berlaku untuk sesi baru).
+
+**Kerja paralel antar proyek** tidak menambah token, hanya menghabiskan limit lebih cepat. Yang mahal adalah sesi yang ditinggal > 1 jam lalu
+dilanjutkan; kerjakan beberapa proyek sebanyak yang sempat ditanggapi, dan buka sesi baru untuk yang sudah lama menunggu.
 
 ## Jenis aplikasi
 Cara QA dan Definition of Done mengikuti jenis aplikasi yang dicatat di `PROJECT.md` §2 / `APP.md` §2:
@@ -119,6 +141,7 @@ berjalan dikenali otomatis; decision `D-H000-<nn>` upgrade dibuat. Tinjau `git d
 bagian baru, lalu commit. Pelajaran dari proyek yang berlaku umum dibawa balik ke kit oleh sesi Arsitek.
 
 ## Status pengujian
+- `usage-report.py`: diuji di Windows (Python 3.11, 7 hari transkrip nyata, filter proyek, periode kosong). Belum diuji di Linux/macOS.
 - `check-docs.sh`: diuji (data nyata SIMANTARA + kasus pelanggaran: status/nama file, branch, file milik Lead, rahasia, berkas besar,
   token, laporan & `model`, pemeriksaan ref oleh Lead). `check-docs.ps1`: **belum diuji** di Windows.
 - `install.sh --upgrade`: diuji (0.3.0 → 0.4.0, mode multi & migrasi aktif, tree kotor ditolak). `install.ps1 -Upgrade`: **belum diuji**.
