@@ -16,6 +16,7 @@ Semua peran: `AGENTS.md` di root repo lebih dulu, bila belum termuat di sesi ini
 | QA | `QA.md` → `PROJECT.md` → `qa-handoff/H<nnn>_*.md` yang disebut di prompt |
 | Arsitek (mengubah alur kerja) | `ARSITEK.md` → file ini |
 | Agen selain Claude Code | `AGENTS.md` di root repo (titik masuk semua agen; `CLAUDE.md` hanya mengimpornya) |
+| Orang baru (bukan agen) | `tutorial/README.md` — agen tidak perlu membaca folder ini |
 | Ingin tahu status | `INDEX.md` (item lama yang sudah ditutup: `INDEX-arsip.md`, tidak wajib dibaca) |
 
 ## 2. Folder
@@ -34,6 +35,7 @@ Semua peran: `AGENTS.md` di root repo lebih dulu, bila belum termuat di sesi ini
 | `publications/` | luaran publikasi + `_bukti/` | Lead (mode penulis), QA (`_bukti/`) | disimpan |
 | `uiux/` | cara aplikasi memakai template UI | Lead | disimpan |
 | `user-guides/` | panduan aplikasi untuk mitra / end-user | Developer / Lead | disimpan |
+| `tutorial/` | Panduan Pengembang untuk penerus aplikasi: bab umum dari kit (ditimpa saat upgrade) dan `proyek.md` khusus proyek ini | Arsitek (bab umum), Lead (`proyek.md`; diperbarui bila cara menjalankan, alamat, atau aturan khusus di `PROJECT.md` berubah) | disimpan |
 | `deployment-guides/` | panduan deploy & konfigurasi server | Developer | disimpan |
 | `_templates/` | template semua jenis dokumen | Arsitek | — |
 

@@ -79,7 +79,7 @@ if [ -n "$ID" ]; then
   fi
   diffnames="$(git diff --name-only "$BASE" "$REF")"
   [ "$REF" = HEAD ] && diffnames="$diffnames"$'\n'"$(git status --porcelain | awk '{print $NF}')"
-  milik_lead='^(docs/INDEX\.md|docs/dev-handoff/|docs/qa-handoff/|docs/findings/|docs/decisions/|docs/requirements/ASUMSI\.md|docs/PROJECT\.md|docs/apps/)'
+  milik_lead='^(docs/INDEX\.md|docs/dev-handoff/|docs/qa-handoff/|docs/findings/|docs/decisions/|docs/requirements/ASUMSI\.md|docs/PROJECT\.md|docs/apps/|docs/tutorial/)'
   echo "$diffnames" | grep -E "$milik_lead" | sort -u | while read -r f; do [ -n "$f" ] && echo "GAGAL: file milik Lead diubah di branch item: $f"; done
   [ -z "$(echo "$diffnames" | grep -E "$milik_lead")" ] || gagal=$((gagal+1))
   sensitif='(^|/)(\.env(\..+)?|id\.json|[^/]*keypair[^/]*\.json|[^/]*\.pem|[^/]*\.key)$'

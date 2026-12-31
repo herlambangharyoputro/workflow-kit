@@ -5,7 +5,7 @@
 
   Tanpa -Apps: mode satu aplikasi. Dengan -Apps: multi-aplikasi (docs\apps\<app>\APP.md per aplikasi).
   -Migrasi: repo punya alur kerja lama yang sudah dipindah ke docs-old\ (git mv docs docs-old); ditambah docs\MIGRASI.md.
-  -Upgrade: kit sudah terpasang; timpa HANYA berkas generik kit (AGENTS/CLAUDE, file peran, _templates, scripts\workflow),
+  -Upgrade: kit sudah terpasang; timpa HANYA berkas generik kit (AGENTS/CLAUDE, file peran, _templates, tutorial kecuali proyek.md, scripts\workflow),
             buat berkas baru yang belum ada, dan catat decision upgrade. Berkas milik proyek tidak disentuh.
   -Adopsi:  seperti -Upgrade, untuk repo yang struktur docs\-nya SUDAH seperti kit (INDEX.md, dev-handoff\) tetapi
             tidak dipasang lewat installer (mis. repo asal kit). Decision adopsi diberi nomor D-H000 berikutnya.
@@ -105,7 +105,7 @@ function Olah([string]$Teks) {
 }
 
 $script:dibuat = 0; $script:dilewati = 0
-function Generik([string]$rel) { return ($rel -in @('AGENTS.md','CLAUDE.md','docs/README.md','docs/LEAD.md','docs/DEVELOPER.md','docs/QA.md','docs/ARSITEK.md')) -or $rel.StartsWith('docs/_templates/') }
+function Generik([string]$rel) { if ($rel -eq 'docs/tutorial/proyek.md') { return $false }; return $rel.StartsWith('docs/tutorial/') -or ($rel -in @('AGENTS.md','CLAUDE.md','docs/README.md','docs/LEAD.md','docs/DEVELOPER.md','docs/QA.md','docs/ARSITEK.md')) -or $rel.StartsWith('docs/_templates/') }
 function SalinDari([string]$Sumber) {
   Get-ChildItem $Sumber -Recurse -File -Force | Sort-Object FullName | ForEach-Object {
     $rel = $_.FullName.Substring($Sumber.Length + 1).Replace('\', '/')
@@ -149,12 +149,12 @@ if ($Upgrade) {
     $dst = Join-Path $Target "docs\decisions\D-H000-${nn}_adopsi-workflow-kit_${Ts}.md"
     $isiD = "---`nid: D-H000-$nn`ntype: decision`ntitle: Adopsi workflow-kit $Versi untuk struktur docs yang sudah ada`nhandoff: H000`nstatus: accepted`ncreated: $Tanggal`nproposed_by: Arsitek`ndecided_by: $Pemilik`naccepted_at: $Tanggal`nsupersedes: null`nsuperseded_by: null`nrelated: []`n---`n`n" +
             "# D-H000-$nn - Adopsi workflow-kit $Versi`n`n## Keputusan`nRepo ini sudah memakai struktur docs/ yang sama dengan workflow-kit. Berkas generik kit (AGENTS.md, CLAUDE.md, file peran,`n" +
-            "``_templates/``, ``scripts/workflow/``) kini mengikuti workflow-kit $Versi; berkas milik proyek tidak diubah. Pembaruan berikutnya`nlewat installer ``-Upgrade``.`n`n" +
+            "``_templates/``, bab umum ``tutorial/``, ``scripts/workflow/``) kini mengikuti workflow-kit $Versi; berkas milik proyek tidak diubah. Pembaruan berikutnya`nlewat installer ``-Upgrade``.`n`n" +
             "## Konsekuensi`nLead mendaftarkan decision ini di ``INDEX.md`` dan melengkapi ``PROJECT.md`` dengan bagian kit yang belum ada.`n"
   } else {
   $dst = Join-Path $Target "docs\decisions\D-H000-${nn}_upgrade-workflow-kit-${Versi}_${Ts}.md"
   $isiD = "---`nid: D-H000-$nn`ntype: decision`ntitle: Upgrade workflow-kit ke $Versi`nhandoff: H000`nstatus: accepted`ncreated: $Tanggal`nproposed_by: Arsitek`ndecided_by: $Pemilik`naccepted_at: $Tanggal`nsupersedes: null`nsuperseded_by: null`nrelated: [D-H000-01]`n---`n`n" +
-          "# D-H000-$nn - Upgrade workflow-kit ke $Versi`n`n## Keputusan`nBerkas generik kit (AGENTS.md, CLAUDE.md, file peran, ``_templates/``, ``scripts/workflow/``) diperbarui dari versi $lv ke $Versi.`n" +
+          "# D-H000-$nn - Upgrade workflow-kit ke $Versi`n`n## Keputusan`nBerkas generik kit (AGENTS.md, CLAUDE.md, file peran, ``_templates/``, bab umum ``tutorial/``, ``scripts/workflow/``) diperbarui dari versi $lv ke $Versi.`n" +
           "Berkas milik proyek tidak diubah. Perubahan aturan: lihat CHANGELOG workflow-kit $Versi.`n`n## Konsekuensi`nLead mendaftarkan decision ini di ``INDEX.md`` dan menyesuaikan ``PROJECT.md`` bila CHANGELOG meminta bagian baru.`n"
   }
   [System.IO.File]::WriteAllText($dst, $isiD, $Utf8)
