@@ -13,6 +13,7 @@ decision tingkat proyek tentang proses (`D-H000-*`), dan sinkronisasi dengan wor
 - Alur kerja menimbulkan gesekan berulang (konflik git, peran rangkap, langkah manual yang sering salah).
 - Lead/Developer/QA menemukan celah aturan (catat sebagai finding `F-H000-nn` oleh Lead, lalu bawa ke Arsitek).
 - Memperbarui proyek ke versi workflow-kit yang lebih baru.
+- Pemakaian token boros: ukur dulu dengan `scripts/usage-report.py` di repo workflow-kit, baru mengubah aturan.
 
 ## Prosedur perubahan
 1. Tulis decision `D-H000-<nn>` (`proposed`): konteks dengan bukti kejadian nyata, keputusan, konsekuensi.

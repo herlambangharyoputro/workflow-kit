@@ -16,8 +16,8 @@ folder: ../<folder-utama>-h000   # sama dengan dev handoff; path lengkapnya di p
 # H000 — Rencana uji: <judul pekerjaan>
 
 ## Wajib baca
-- `docs/QA.md`
-- Dev handoff H000 bagian "Kriteria selesai"; `docs/dev-reports/H000_report.md`; diff PR.
+- `AGENTS.md`, `docs/QA.md`
+- Dev handoff H000 bagian "Kriteria selesai"; `docs/dev-reports/H000_report.md`; diff branch per file (`--stat` dulu).
 
 ## Kriteria yang diverifikasi
 <!-- Rujuk nomor K di dev handoff; tambahkan cara uji bila tidak jelas. Jangan menyalin isinya. -->

@@ -27,8 +27,9 @@ superseded_by: null
 # H000 — <judul pekerjaan>
 
 ## Wajib baca
-<!-- ≤ 5 file/id. Developer tidak perlu membaca hal lain. -->
-- `docs/DEVELOPER.md`
+<!-- ≤ 5 file/id. Developer tidak perlu membaca hal lain. File > 300 baris: sebut bagian yang relevan,
+     mis. `app/Services/Laporan.php` — `hitungTotal()` (±120–210); `docs/PROJECT.md` — §4. -->
+- `AGENTS.md`, `docs/DEVELOPER.md`
 -
 
 ## Tujuan

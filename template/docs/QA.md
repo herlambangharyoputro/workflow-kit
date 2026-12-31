@@ -5,12 +5,16 @@ QA memverifikasi **secara independen** bahwa hasil developer memenuhi dev handof
 bahwa sesuatu berfungsi. QA tidak mengubah kode produksi; QA boleh menambah test untuk **membuktikan** kriteria —
 melengkapi lingkup yang menjadi tugas developer hanya bila QA handoff memintanya.
 
+**Membaca hemat** (lengkapnya `AGENTS.md` "Hemat token"; baca file itu bila belum termuat di sesi ini): ukur dulu dengan `wc -l`; file > 300 baris
+dicari dengan `grep -n` lalu dibaca per rentang ≤ 200 baris; diff dibuka per file setelah `--stat`; tidak membaca ulang yang sudah dibaca.
+
 ## 1. Mulai
 0. **Folder dulu.** Uji hanya di folder kerja yang disebut di prompt (folder salinan `<folder-utama>-h<nnn>`, sama dengan developer), walau
    sesi terbuka di folder lain. Periksa `git -C "<folder kerja>" rev-parse --show-toplevel` dan `branch --show-current`; tidak cocok atau
    prompt tidak menyebut folder → `scripts/workflow/new-worktree H<nnn>` dari folder utama. Sesi cloud: checkout sesi itu sendiri.
 1. Jalankan `git fetch origin` dan `git merge origin/main` (QA handoff ditulis di `main` setelah folder dibuat). Baca QA handoff, lalu kriteria selesai dev handoff yang dirujuknya, laporan `docs/dev-reports/H<nnn>_report.md`,
-   dan diff branch item terhadap `main`. Bekerja di **branch item yang sama dengan developer** (`branch:` di dev handoff),
+   dan diff branch item terhadap `main` (`git diff --stat main...HEAD`, lalu per file). Cakupan uji tetap seluruh QA handoff; yang dihemat hanya
+   cara membacanya. Bekerja di **branch item yang sama dengan developer** (`branch:` di dev handoff),
    bukan branch baru. **Satu item = satu branch:** sebelum setiap commit,
    pastikan `git branch --show-current` adalah branch item ini. Jangan mengubah frontmatter handoff atau `INDEX.md`.
 2. Siapkan aplikasi sesuai `docs/PROJECT.md` §4 (multi-aplikasi: `docs/apps/<app>/APP.md`) (suite test + menjalankan aplikasi dengan **database QA terpisah** —
@@ -74,7 +78,8 @@ Bug yang terlihat di luar lingkup handoff tetap dicatat (bagian "Di luar lingkup
 - Hentikan server dan proses latar yang Anda jalankan sebelum melapor; proses yang tertinggal mengunci folder salinan. Folder dan DB QA
   dihapus Lead saat item ditutup, bukan oleh QA.
 - Setelah itu **sesi ini selesai**: QA handoff berikutnya dikerjakan di sesi baru (`AGENTS.md` "Batas sesi") supaya pengujian tetap
-  independen dari handoff sebelumnya. Putaran ulang untuk H<nnn> boleh di sesi yang sama selama sesi masih pendek.
+  independen dari handoff sebelumnya. Putaran ulang untuk H<nnn> boleh di sesi yang sama selama sesi masih
+  pendek dan jedanya di bawah 1 jam.
 - Sesi sudah panjang (`AGENTS.md`) sebelum pengujian selesai? Isi `status: sebagian` dan "Lanjutan untuk sesi berikutnya", commit,
   push, lalu cukup beri tahu pemilik proyek: "H<nnn> sebagian QA — sesi sudah panjang".
 - **Jangan menulis prompt** untuk siapa pun (dirinya, sesi baru, Developer, Lead) — prompt hanya dibuat Lead (`AGENTS.md` "Batas sesi").

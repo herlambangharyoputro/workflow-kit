@@ -7,6 +7,8 @@ Lead menulis dokumennya langsung ke `main` (`docs/README.md` §5); Lead di sesi 
 Sesi yang mengubah alur kerja itu sendiri adalah **Arsitek** (`docs/ARSITEK.md`), bukan Lead.
 
 ## 1. Awal setiap sesi
+0. Bila belum termuat di sesi ini, baca `AGENTS.md` di root folder utama (batas sesi, hemat token). Sesi yang dibuka di folder lain **tidak**
+   memuatnya otomatis. Inti membaca hemat: ukur dulu (`wc -l`), file > 300 baris dibaca per rentang, diff per file.
 1. Baca `docs/PROJECT.md` (sekali per sesi; proyek multi-aplikasi: juga `docs/apps/<app>/APP.md` yang relevan), `docs/INDEX.md` dan baris `terbuka`/`asumsi` di `docs/requirements/ASUMSI.md` yang relevan.
    Ada isi di **Serah terima sesi Lead**? Mulai dari langkah pertama yang ditulis di sana. `INDEX-arsip.md` tidak dibaca kecuali perlu.
    **Nomor sesi:** judul bagian itu `(Lead #<n> → Lead #<n+1>)` berarti sesi ini Lead #<n+1>; judul tanpa nomor atau bagian kosong
@@ -24,7 +26,8 @@ Sesi yang mengubah alur kerja itu sendiri adalah **Arsitek** (`docs/ARSITEK.md`)
 | "H027 terhenti dev" | baca "Pertanyaan untuk Lead" → jawab / decision `proposed` (§3) → prompt lanjutan |
 | "status" | ringkas INDEX: sekarang, tertahan, perlu keputusan |
 | "mitra menjawab A-0nn" | perbarui ASUMSI.md, decision terkait, dan buat handoff perubahan bila perlu (§7) |
-| sesi sudah panjang / ±2–3 handoff ditutup (`AGENTS.md`) | timpa **Serah terima sesi Lead (Lead #<n> → Lead #<n+1>)** di `INDEX.md`, commit, beri prompt pembuka Lead #<n+1> (§6) |
+| sesi sudah panjang / ±2–3 handoff ditutup (`AGENTS.md`) | timpa **Serah terima sesi Lead (Lead #<n> → Lead #<n+1>)** di `INDEX.md`, commit, beri prompt pembuka sesi Lead (§6) |
+| pemicu apa pun setelah jeda > 1 jam di sesi ini | kerjakan bila singkat, lalu sarankan sesi Lead baru untuk pemicu berikutnya; serah terima sudah ada di `INDEX.md` |
 
 Pemicu dari pemilik proyek cukup id + kejadian ("H027 selesai dev"); bila jawaban sesi Developer/QA ikut ditempel, abaikan dan
 baca file laporannya.
@@ -36,7 +39,8 @@ baca file laporannya.
   `proposed` + baris asumsi di-commit dan di-push **langsung ke `main`** sebelum prompt developer diberikan.
 - Setelah push, Lead di laptop **menyiapkan folder salinan**: `scripts/workflow/new-worktree H<nnn>` dari folder utama. Path lengkap
   yang ditampilkannya ditulis di prompt (§6). Dev, QA, dan semua putaran item itu memakai folder yang sama.
-- Developer harus bisa mengerjakannya **tanpa konteks chat**. Isi wajib: wajib baca (≤ 5 file/id),
+- Developer harus bisa mengerjakannya **tanpa konteks chat**. Isi wajib: wajib baca (≤ 5 file/id, file > 300 baris disertai fungsi/kelas,
+  § atau rentang baris yang relevan — Lead sudah menemukannya saat brainstorming, jangan membuat Developer mencarinya lagi),
   ruang lingkup + bukan lingkup, kontrak teknis (rute/endpoint, skema/migrasi, izin, komponen UI), kriteria selesai
   yang bisa diuji (termasuk test penolakan akses per peran), gerbang ⏸, rekomendasi model/effort + alasan, kolom `riset`.
 - Ukuran: selesai dalam satu sesi developer. Lebih besar → pecah menjadi beberapa `H` dengan `depends_on`.
@@ -76,8 +80,9 @@ Item yang menyentuh **dana nyata, kunci/rahasia (wallet, API key produksi), data
 5. QA tingkat tinggi, dan Lead menutup hanya setelah pemilik proyek mengonfirmasi hasil canary.
 
 ## 3. Review laporan developer (`dev-reports/H<nnn>_report.md`)
-Baca laporan + diff branch item terhadap `main` secara bertahap: `git diff --stat main...origin/<branch>` dulu, lalu diff penuh
-hanya untuk file berisiko (skema/migrasi, izin/otorisasi, kontrak, konfigurasi) dan file yang disebut di asumsi/temuan. Lalu pilah setiap butir:
+Baca laporan + diff branch item terhadap `main` secara bertahap: `git diff --stat main...origin/<branch>` dulu, lalu diff per file
+(`git diff main...origin/<branch> -- <file>`) hanya untuk file berisiko (skema/migrasi, izin/otorisasi, kontrak, konfigurasi) dan file yang
+disebut di asumsi/temuan. Jangan membuka diff seluruh branch sekaligus. Lalu pilah setiap butir:
 - **Asumsi pengerjaan** → benar: catat di "Hasil" handoff saat menutup · butuh konfirmasi pemilik proyek/mitra:
   tambahkan baris `A-…` di ASUMSI.md · salah: masukkan ke prompt perbaikan.
 - **Draf temuan** → dalam lingkup: diperbaiki di handoff ini · di luar lingkup / lintas handoff: tulis
@@ -127,12 +132,19 @@ persetujuannya). Lalu di `main`, satu commit penutupan:
 **Hanya Lead yang menulis prompt**; prompt buatan sesi Developer/QA tidak dipakai (`AGENTS.md` "Batas sesi").
 Prompt hanya berisi penunjuk ke file — isi tetap di handoff, sehingga prompt tidak bisa basi dan bisa ditempel ulang untuk sesi lanjutan. Setiap prompt Developer/QA untuk
 **sesi baru** (satu handoff = satu sesi, `AGENTS.md`); ingatkan pemilik proyek memilih model/effort sebelum menempelnya.
-Prompt putaran perbaikan boleh ditempel di sesi developer yang sama bila sesi itu masih pendek. Baris "Baca …" bersyarat, sehingga
+Prompt putaran perbaikan boleh ditempel di sesi developer yang sama bila sesi itu masih pendek dan jedanya di bawah 1 jam. Baris "Baca …" bersyarat, sehingga
 prompt yang sama berlaku di sesi lama maupun sesi baru — pemilik proyek tidak perlu menyuntingnya.
 
 **Prompt wajib menyebut folder kerja dengan path lengkap** (keluaran `new-worktree`, mis. `D:\repo\proyek-h027`), juga di path file yang
 harus dibaca, untuk Developer, QA, dan setiap putaran. Prompt harus benar walau ditempel di sesi yang terbuka di folder lain; petunjuk
 di luar prompt ("buka folder …") hanya pelengkap. Jangan menyisakan `<…>` di prompt yang diberikan.
+
+**Prompt wajib menyuruh membaca `AGENTS.md`.** Klien hanya memuatnya otomatis bila sesi dibuka di folder proyek itu; dari folder induk aturan
+di dalamnya tidak pernah sampai ke agen.
+
+**Setiap kali memberi prompt Dev/QA**, Lead lebih dulu menimpa **Serah terima sesi Lead** di `INDEX.md` (≤ 10 baris: yang ditunggu, langkah saat
+pemicunya datang) di commit yang sama dengan handoff/INDEX, lalu menutup pesannya dengan satu baris: "Kembali dalam 1 jam → lanjut di sini;
+lebih lama → sesi baru dengan prompt pembuka Lead + pemicunya."
 
 ````
 Tingkat: <tinggi|menengah|ringan> (= <model dari PROJECT.md §2>) · Effort: <low|medium|high> · Repo: <repo dari docs/PROJECT.md>
@@ -143,8 +155,9 @@ Semua baca, tulis, dan perintah dilakukan di folder kerja itu, bukan di folder u
 (awali perintah dengan cd "<path lengkap folder salinan>"). Folder belum ada: jalankan scripts/workflow/new-worktree H<nnn> dari folder utama.
 
 1. Di folder kerja: pastikan branch benar, lalu git fetch origin dan git merge origin/main (handoff terbaru ikut masuk).
-2. Bila belum dibaca di sesi ini: baca <path lengkap folder salinan>/docs/<DEVELOPER|QA>.md, lalu
-   <path lengkap folder salinan>/docs/<dev|qa>-handoff/H<nnn>_<slug>_<ts>.md.
+2. Bila belum dibaca di sesi ini: baca <path lengkap folder salinan>/AGENTS.md (batas sesi, hemat token), lalu
+   <path lengkap folder salinan>/docs/<DEVELOPER|QA>.md, lalu
+   <path lengkap folder salinan>/docs/<dev|qa>-handoff/H<nnn>_<slug>_<ts>.md. File lain: ukur dulu, > 300 baris dibaca per rentang.
 3. Kerjakan. DB dan port QA sesuai docs/PROJECT.md §4. <Fokus putaran ini: …>
 4. Tulis laporan di docs/<dev|qa>-reports/H<nnn>_report.md sesuai template (isi field model:), jalankan
    scripts/workflow/check-docs H<nnn>, commit dengan awalan "H<nnn>:". Sesi ini hanya untuk H<nnn>.
@@ -156,13 +169,17 @@ Semua baca, tulis, dan perintah dilakukan di folder kerja itu, bukan di folder u
   `Folder kerja: checkout sesi cloud ini · Branch: h<nnn>-<slug> (buat dari origin/main bila belum ada)` dan pakai path relatif di langkah 2.
 - **Lead di cloud** tidak tahu path laptop: minta path folder utama ke pemilik proyek, atau pakai yang tercatat di `PROJECT.md` §3.
 
-Prompt pembuka sesi Lead baru (serah terima, `AGENTS.md` "Sesi panjang"):
+Prompt pembuka sesi Lead baru (serah terima, `AGENTS.md` "Batas sesi"). Isinya sama untuk setiap pergantian, jadi pemilik proyek cukup
+menyimpannya sekali per proyek dan mengisi baris Pemicu; nomor sesi dibaca dari judul serah terima:
 
 ````
 Tingkat: tinggi (= <model dari PROJECT.md §2>) · Effort: high · Repo: <repo dari docs/PROJECT.md>
-Peran: Lead #<n+1>
+Peran: Lead (sesi baru)
 
-Baca docs/LEAD.md, lalu ikuti §1: mulai dari "Serah terima sesi Lead (Lead #<n> → Lead #<n+1>)" di docs/INDEX.md.
+Folder utama: <path lengkap folder utama>. Semua baca, tulis, dan perintah dilakukan di sana, walau sesi ini terbuka di folder lain.
+Baca AGENTS.md dan docs/LEAD.md di folder itu, lalu ikuti LEAD.md §1: mulai dari "Serah terima sesi Lead" di docs/INDEX.md
+(nomor sesi ini ada di judulnya).
+Pemicu: <mis. H027 selesai dev, atau "lanjutkan">
 ````
 
 Perintah yang dijalankan **pemilik proyek** (bukan agen) ditulis satu per blok dengan label lingkungan dari `PROJECT.md` §3,

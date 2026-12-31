@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.7.0] — 2026-12-31
+### Ditambahkan
+- **`scripts/usage-report.py`** (di repo kit, tidak disalin ke proyek): pemakaian token per peran dari transkrip Claude Code — unit per sesi,
+  konteks awal/maksimum, giliran dengan cache kedaluwarsa, dan berapa sesi yang memuat aturan `AGENTS.md`. Hanya angka.
+- Ringkasan **Membaca hemat** di `DEVELOPER.md` dan `QA.md`, dan langkah 0 di `LEAD.md` §1, supaya aturannya sampai walau `AGENTS.md` tidak termuat.
+- README kit: bagian "Hemat token", termasuk mematikan skill/konektor yang tidak dipakai dan catatan kerja paralel.
+### Diubah
+- **Prompt Dev, QA, dan pembuka Lead menyuruh membaca `AGENTS.md`** dengan path lengkap (`LEAD.md` §6).
+- **Aturan membaca kini terukur** (`AGENTS.md` "Hemat token"): `wc -l` dulu; > 300 baris → `grep -n` lalu rentang ≤ 200 baris; diff per file
+  tanpa `docs/` dan berkas lock. Membatasi cara membaca, bukan cakupan pemeriksaan.
+- **Batas sesi memakai jeda:** lebih dari 1 jam → sesi baru, untuk semua peran. Batas Lead ±2–3 handoff tetap berlaku.
+- **Serah terima sesi Lead ditulis setiap kali memberi prompt Dev/QA**, bukan hanya di akhir sesi. Prompt pembuka Lead kini sama untuk setiap
+  pergantian (nomor dibaca dari `INDEX.md`), memuat path folder utama dan baris Pemicu.
+- Dev handoff: file > 300 baris di "Wajib baca" disertai fungsi, §, atau rentang baris.
+### Upgrade
+- Tidak ada perubahan `PROJECT.md`, asal §3 sudah memuat path lengkap folder utama (sejak 0.6.0).
+- Lead yang sedang berjalan membaca ulang `LEAD.md` §6 sebelum memberi prompt berikutnya. Prompt yang sudah diberikan tetap berlaku.
+### Pelajaran
+- Tujuh hari sampai 2026-12-31, satu laptop: semua sesi dibuka dari folder induk `D:\datascience`, sehingga 59 dari 95 sesi proyek kit tidak
+  pernah memuat "Hemat token" yang ada sejak 0.5.0. Aturan yang tidak sampai ke agen sama dengan tidak ada.
+- ±34% biaya berasal dari isi file dan diff yang dibaca lalu terbawa; satu sesi Developer memuat ±335 ribu token dalam 4 menit pertama.
+- Lead memakai ±40% biaya; ±10% biaya total habis untuk menulis ulang konteks setelah jeda > 1 jam, sebagian besar di sesi Lead.
+- Memadatkan konteks lebih awal (150–250 ribu token) pada simulasi data yang sama justru lebih mahal, jadi tidak dianjurkan.
+
 ## [0.6.0] — 2026-12-29
 ### Ditambahkan
 - **`scripts/workflow/close-worktree`** (bash + PowerShell): menghapus folder salinan dan branch lokal satu item. Menolak bila handoff belum
