@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.8.0] — belum dirilis
+## [0.8.0] — 2026-12-31
 ### Ditambahkan
 - **`docs/tutorial/` (Panduan Pengembang)** untuk orang yang meneruskan aplikasi: tujuh bab umum dan `proyek.md` yang diisi Lead per proyek.
 - README kit: aturan menampilkan panduan itu di dalam aplikasi (khusus admin, mati secara bawaan, isi dibaca langsung dari berkas).
