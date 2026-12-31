@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.8.0] — belum dirilis
+### Ditambahkan
+- **`docs/tutorial/` (Panduan Pengembang)** untuk orang yang meneruskan aplikasi: tujuh bab umum dan `proyek.md` yang diisi Lead per proyek.
+- README kit: aturan menampilkan panduan itu di dalam aplikasi (khusus admin, mati secara bawaan, isi dibaca langsung dari berkas).
+### Diubah
+- Installer `--upgrade`: bab umum `docs/tutorial/` ditimpa, `docs/tutorial/proyek.md` tidak.
+- `check-docs`: `docs/tutorial/` termasuk berkas yang tidak boleh diubah di branch item. Halaman aplikasinya tetap dikerjakan Developer.
+### Upgrade
+- Lead mengisi `docs/tutorial/proyek.md` (alamat, cara menjalankan, aturan khusus, kontak; tanpa rahasia), lalu menghapus baris "Belum diisi".
+
 ## [0.7.0] — 2026-12-31
 ### Ditambahkan
 - **`scripts/usage-report.py`** (di repo kit, tidak disalin ke proyek): pemakaian token per peran dari transkrip Claude Code — unit per sesi,

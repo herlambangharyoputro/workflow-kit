@@ -5,7 +5,7 @@
 #
 # Tanpa --apps: mode satu aplikasi. Dengan --apps: multi-aplikasi (docs/apps/<app>/APP.md per aplikasi).
 # --migrasi: repo punya alur kerja lama yang sudah dipindah ke docs-old/ (git mv docs docs-old); ditambah docs/MIGRASI.md.
-# --upgrade: kit sudah terpasang; timpa HANYA berkas generik kit (AGENTS/CLAUDE, file peran, _templates, scripts/workflow),
+# --upgrade: kit sudah terpasang; timpa HANYA berkas generik kit (AGENTS/CLAUDE, file peran, _templates, tutorial kecuali proyek.md, scripts/workflow),
 #            buat berkas baru yang belum ada, dan catat decision upgrade. Berkas milik proyek tidak disentuh.
 # --adopsi:  seperti --upgrade, untuk repo yang struktur docs/-nya SUDAH seperti kit (INDEX.md, dev-handoff/) tetapi
 #            tidak dipasang lewat installer (mis. repo asal kit). Decision adopsi diberi nomor D-H000 berikutnya.
@@ -102,7 +102,7 @@ olah() {
 }
 
 dibuat=0; dilewati=0
-generik() { case "$1" in AGENTS.md|CLAUDE.md|docs/README.md|docs/LEAD.md|docs/DEVELOPER.md|docs/QA.md|docs/ARSITEK.md|docs/_templates/*) return 0 ;; esac; return 1; }
+generik() { case "$1" in docs/tutorial/proyek.md) return 1 ;; docs/tutorial/*|AGENTS.md|CLAUDE.md|docs/README.md|docs/LEAD.md|docs/DEVELOPER.md|docs/QA.md|docs/ARSITEK.md|docs/_templates/*) return 0 ;; esac; return 1; }
 salin_dari() {
   local sumber="$1"
   while IFS= read -r -d '' src; do
@@ -142,12 +142,12 @@ if [ "$UPGRADE" = 1 ]; then
   nn="$(printf '%02d' $((10#${n:-0} + 1)))"
   if [ "$ADOPSI" = 1 ]; then
     dst="$TARGET/docs/decisions/D-H000-${nn}_adopsi-workflow-kit_${TS}.md"
-    printf -- '---\nid: D-H000-%s\ntype: decision\ntitle: Adopsi workflow-kit %s untuk struktur docs yang sudah ada\nhandoff: H000\nstatus: accepted\ncreated: %s\nproposed_by: Arsitek\ndecided_by: %s\naccepted_at: %s\nsupersedes: null\nsuperseded_by: null\nrelated: []\n---\n\n# D-H000-%s — Adopsi workflow-kit %s\n\n## Keputusan\nRepo ini sudah memakai struktur docs/ yang sama dengan workflow-kit. Berkas generik kit (AGENTS.md, CLAUDE.md, file peran,\n`_templates/`, `scripts/workflow/`) kini mengikuti workflow-kit %s; berkas milik proyek tidak diubah. Pembaruan berikutnya\nlewat installer `--upgrade`.\n\n## Konsekuensi\nLead mendaftarkan decision ini di `INDEX.md` dan melengkapi `PROJECT.md` dengan bagian kit yang belum ada.\n' \
+    printf -- '---\nid: D-H000-%s\ntype: decision\ntitle: Adopsi workflow-kit %s untuk struktur docs yang sudah ada\nhandoff: H000\nstatus: accepted\ncreated: %s\nproposed_by: Arsitek\ndecided_by: %s\naccepted_at: %s\nsupersedes: null\nsuperseded_by: null\nrelated: []\n---\n\n# D-H000-%s — Adopsi workflow-kit %s\n\n## Keputusan\nRepo ini sudah memakai struktur docs/ yang sama dengan workflow-kit. Berkas generik kit (AGENTS.md, CLAUDE.md, file peran,\n`_templates/`, bab umum `tutorial/`, `scripts/workflow/`) kini mengikuti workflow-kit %s; berkas milik proyek tidak diubah. Pembaruan berikutnya\nlewat installer `--upgrade`.\n\n## Konsekuensi\nLead mendaftarkan decision ini di `INDEX.md` dan melengkapi `PROJECT.md` dengan bagian kit yang belum ada.\n' \
       "$nn" "$VERSI" "$TANGGAL" "$PEMILIK" "$TANGGAL" "$nn" "$VERSI" "$VERSI" > "$dst"
     echo "  buat: docs/decisions/$(basename "$dst")"; dibuat=$((dibuat+1))
   else
   dst="$TARGET/docs/decisions/D-H000-${nn}_upgrade-workflow-kit-${VERSI}_${TS}.md"
-  printf -- '---\nid: D-H000-%s\ntype: decision\ntitle: Upgrade workflow-kit ke %s\nhandoff: H000\nstatus: accepted\ncreated: %s\nproposed_by: Arsitek\ndecided_by: %s\naccepted_at: %s\nsupersedes: null\nsuperseded_by: null\nrelated: [D-H000-01]\n---\n\n# D-H000-%s — Upgrade workflow-kit ke %s\n\n## Keputusan\nBerkas generik kit (AGENTS.md, CLAUDE.md, file peran, `_templates/`, `scripts/workflow/`) diperbarui dari versi %s ke %s.\nBerkas milik proyek tidak diubah. Perubahan aturan: lihat CHANGELOG workflow-kit %s.\n\n## Konsekuensi\nLead mendaftarkan decision ini di `INDEX.md` dan menyesuaikan `PROJECT.md` bila CHANGELOG meminta bagian baru.\n' \
+  printf -- '---\nid: D-H000-%s\ntype: decision\ntitle: Upgrade workflow-kit ke %s\nhandoff: H000\nstatus: accepted\ncreated: %s\nproposed_by: Arsitek\ndecided_by: %s\naccepted_at: %s\nsupersedes: null\nsuperseded_by: null\nrelated: [D-H000-01]\n---\n\n# D-H000-%s — Upgrade workflow-kit ke %s\n\n## Keputusan\nBerkas generik kit (AGENTS.md, CLAUDE.md, file peran, `_templates/`, bab umum `tutorial/`, `scripts/workflow/`) diperbarui dari versi %s ke %s.\nBerkas milik proyek tidak diubah. Perubahan aturan: lihat CHANGELOG workflow-kit %s.\n\n## Konsekuensi\nLead mendaftarkan decision ini di `INDEX.md` dan menyesuaikan `PROJECT.md` bila CHANGELOG meminta bagian baru.\n' \
     "$nn" "$VERSI" "$TANGGAL" "$PEMILIK" "$TANGGAL" "$nn" "$VERSI" "${lama:-?}" "$VERSI" "$VERSI" > "$dst"
   echo "  buat: docs/decisions/$(basename "$dst")"; dibuat=$((dibuat+1))
   fi

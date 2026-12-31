@@ -58,6 +58,22 @@ Matikan dengan `"skillOverrides": {"anthropic-skills:<nama>": "off"}` dan `"deni
 **Kerja paralel antar proyek** tidak menambah token, hanya menghabiskan limit lebih cepat. Yang mahal adalah sesi yang ditinggal > 1 jam lalu
 dilanjutkan; kerjakan beberapa proyek sebanyak yang sempat ditanggapi, dan buka sesi baru untuk yang sudah lama menunggu.
 
+## Panduan Pengembang (`docs/tutorial/`)
+Bahan untuk **orang** yang meneruskan aplikasi: cara memasang alat, alur, peran, contoh satu item, prompt siap salin, hemat token, dan masalah umum.
+Agen tidak perlu membacanya. Ditulis dalam Markdown supaya terbaca di GitHub walau aplikasinya belum bisa dijalankan.
+- `README.md` dan bab bernomor `01-…` dst.: sama di semua proyek, ditimpa saat upgrade. Koreksi dibuat di kit, bukan di proyek.
+- `proyek.md`: khusus proyek, diisi Lead, tidak ditimpa.
+
+**Menampilkannya di aplikasi** (opsional, dikerjakan sebagai item biasa di proyek itu). Yang berlaku untuk semua proyek:
+1. Halaman membaca berkas `docs/tutorial/*.md` langsung. Isinya tidak disalin ke view atau config, supaya upgrade kit cukup menimpa berkas.
+2. Urutan menu: `README.md`, bab menurut nama berkas, lalu `proyek.md`. Judul diambil dari baris `# …` pertama. Bab yang diminta dicocokkan dengan
+   daftar berkas yang ada, tidak dirangkai langsung dari URL menjadi path.
+3. Tautan antar bab (`01-….md`, `proyek.md`, `README.md`) diubah menjadi alamat halaman. Tabel, daftar centang, kutipan, dan blok kode harus tampil;
+   setiap blok kode diberi tombol **Salin**. Komentar HTML tidak ditampilkan.
+4. Menu "Panduan Pengembang" hanya untuk admin dan **mati secara bawaan** lewat env. Saat mati, alamatnya menjawab 404.
+5. Tampilan memakai komponen template UI proyek (`docs/uiux/STANDAR-UI.md`), terpisah dari panduan pengguna aplikasi.
+6. Pastikan `docs/tutorial/` ikut ter-deploy ke server yang menyalakannya, dan tidak ikut di paket untuk pihak yang tidak membutuhkannya.
+
 ## Jenis aplikasi
 Cara QA dan Definition of Done mengikuti jenis aplikasi yang dicatat di `PROJECT.md` §2 / `APP.md` §2:
 `ui` (matriks peran, responsif 360/768/1280, standar UI), `data` (validasi skema keluaran, metrik dataset uji vs baseline,
@@ -135,8 +151,8 @@ Dengan working tree bersih:
 ```powershell
 .\scripts\install.ps1 -Target D:\repo\proyek -Nama "Nama Proyek" -Repo owner/repo -Pemilik "Nama" -Upgrade
 ```
-Hanya berkas generik kit yang ditimpa (`AGENTS.md`, `CLAUDE.md`, file peran, `docs/_templates/`, `scripts/workflow/`); berkas
-milik proyek (INDEX, PROJECT, APP, ASUMSI, handoff, finding, decision) tidak disentuh; mode multi-aplikasi dan migrasi yang masih
+Hanya berkas generik kit yang ditimpa (`AGENTS.md`, `CLAUDE.md`, file peran, `docs/_templates/`, `docs/tutorial/` kecuali `proyek.md`, `scripts/workflow/`); berkas
+milik proyek (INDEX, PROJECT, APP, `tutorial/proyek.md`, ASUMSI, handoff, finding, decision) tidak disentuh; mode multi-aplikasi dan migrasi yang masih
 berjalan dikenali otomatis; decision `D-H000-<nn>` upgrade dibuat. Tinjau `git diff`, lengkapi `PROJECT.md` bila CHANGELOG meminta
 bagian baru, lalu commit. Pelajaran dari proyek yang berlaku umum dibawa balik ke kit oleh sesi Arsitek.
 

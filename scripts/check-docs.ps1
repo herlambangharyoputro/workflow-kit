@@ -100,7 +100,7 @@ if ($Id) {
   $names = @(git diff --name-only $base $Ref)
   if ($Ref -eq 'HEAD') { $names += @(git status --porcelain | ForEach-Object { ($_.Substring(3) -split ' -> ')[-1] }) }
   $names = $names | Where-Object { $_ } | Sort-Object -Unique
-  $milikLead = '^(docs/INDEX\.md|docs/dev-handoff/|docs/qa-handoff/|docs/findings/|docs/decisions/|docs/requirements/ASUMSI\.md|docs/PROJECT\.md|docs/apps/)'
+  $milikLead = '^(docs/INDEX\.md|docs/dev-handoff/|docs/qa-handoff/|docs/findings/|docs/decisions/|docs/requirements/ASUMSI\.md|docs/PROJECT\.md|docs/apps/|docs/tutorial/)'
   $names | Where-Object { $_ -match $milikLead } | ForEach-Object { G "file milik Lead diubah di branch item: $_" }
   $sensitif = '(^|/)(\.env(\..+)?|id\.json|[^/]*keypair[^/]*\.json|[^/]*\.pem|[^/]*\.key)$'
   $names | Where-Object { $_ -match $sensitif -and $_ -notmatch '\.env\.example$' } | ForEach-Object { G "berkas rahasia di diff: $_" }
