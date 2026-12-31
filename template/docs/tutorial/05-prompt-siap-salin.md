@@ -11,7 +11,7 @@ Peran: Lead (sesi baru)
 
 Folder utama: D:\repo\inventaris. Semua baca, tulis, dan perintah dilakukan di sana, walau sesi ini terbuka di folder lain.
 Baca AGENTS.md dan docs/LEAD.md di folder itu, lalu ikuti LEAD.md §1: mulai dari "Serah terima sesi Lead" di docs/INDEX.md
-(nomor sesi ini ada di judulnya).
+(nomor sesi ini ada di judulnya). Awali jawaban pertama dengan "Saya Lead #(nomor itu) (nama proyek)".
 Pemicu: lanjutkan
 ```
 
@@ -24,6 +24,9 @@ Isi baris Pemicu dengan salah satu:
 | `H012 selesai dev` | Developer baru selesai |
 | `H012 selesai QA` | QA baru selesai |
 | `brainstorm: <ide Anda>` | punya ide baru |
+
+Setiap sesi Lead punya nomor urut. Anda tidak perlu menuliskannya: Lead membacanya dari catatan dan menyebutnya di jawaban pertama. Nomor itu
+memudahkan Anda mencari sesi yang benar di daftar percakapan.
 
 Simpan prompt ini di file teks di laptop Anda dengan alamat folder yang sudah benar, supaya tinggal salin.
 
